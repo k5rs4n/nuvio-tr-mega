@@ -7,7 +7,7 @@ Toplam **146 scraper**.
 
 Nuvio uygulamasında şu URL'i plugin olarak ekleyin:
 
-`https://raw.githubusercontent.com/k5rs4n/nuvio-tr-mega/main/manifest.json`
+https://raw.githubusercontent.com/k5rs4n/nuvio-tr-mega/main/manifest.json
 
 ## Kaynaklar
 

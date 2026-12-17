@@ -11,7 +11,7 @@
                          "name":  "!HDFilmCehennemi",
                          "logo":  "https://www.google.com/s2/favicons?domain=hdfilmcehennemi.com\u0026sz=128",
                          "version":  "0.1.0",
-                         "filename":  "manitux/providers/hdfilmcehennemi.js",
+                         "filename":  "providers/manitux/providers/hdfilmcehennemi.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -126,7 +126,7 @@
                          "name":  "!FilmMakinesi",
                          "logo":  "https://www.google.com/s2/favicons?domain=filmmakinesi.to\u0026sz=128",
                          "version":  "0.1.0",
-                         "filename":  "manitux/providers/filmmakinesi.js",
+                         "filename":  "providers/manitux/providers/filmmakinesi.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -228,7 +228,7 @@
                          "name":  "!FilmEkseni",
                          "logo":  "https://www.google.com/s2/favicons?domain=filmekseni.vip\u0026sz=128",
                          "version":  "0.1.0",
-                         "filename":  "manitux/providers/filmekseni.js",
+                         "filename":  "providers/manitux/providers/filmekseni.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -306,7 +306,7 @@
                          "name":  "!DiziBal",
                          "logo":  "https://www.google.com/s2/favicons?domain=dizibal.org\u0026sz=128",
                          "version":  "0.1.0",
-                         "filename":  "manitux/providers/dizibal.js",
+                         "filename":  "providers/manitux/providers/dizibal.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -348,7 +348,7 @@
                          "name":  "!DiziYou",
                          "logo":  "https://www.google.com/s2/favicons?domain=diziyou.one\u0026sz=128",
                          "version":  "0.1.0",
-                         "filename":  "manitux/providers/diziyou.js",
+                         "filename":  "providers/manitux/providers/diziyou.js",
                          "supportedTypes":  [
                                                 "tv"
                                             ],
@@ -461,7 +461,7 @@
                          "name":  "!DexterPW",
                          "logo":  "https://www.google.com/s2/favicons?domain=dexter.pw\u0026sz=128",
                          "version":  "0.1.0",
-                         "filename":  "manitux/providers/dexterpw.js",
+                         "filename":  "providers/manitux/providers/dexterpw.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -647,7 +647,7 @@
                          "name":  "!DiziBox",
                          "logo":  "https://www.google.com/s2/favicons?domain=diziboxizle.com\u0026sz=128",
                          "version":  "0.1.0",
-                         "filename":  "manitux/providers/dizibox.js",
+                         "filename":  "providers/manitux/providers/dizibox.js",
                          "supportedTypes":  [
                                                 "tv"
                                             ],
@@ -773,7 +773,7 @@
                          "name":  "!RareFilm",
                          "logo":  "https://www.google.com/s2/favicons?domain=rarefilmm.com\u0026sz=128",
                          "version":  "0.1.0",
-                         "filename":  "manitux/providers/rarefilm.js",
+                         "filename":  "providers/manitux/providers/rarefilm.js",
                          "supportedTypes":  [
                                                 "movie"
                                             ],
@@ -873,7 +873,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/imu.js",
+                         "filename":  "providers/izlelan/providers/imu.js",
                          "enabled":  true
                      },
                      {
@@ -886,7 +886,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/joyboy.js",
+                         "filename":  "providers/izlelan/providers/joyboy.js",
                          "enabled":  true
                      },
                      {
@@ -899,7 +899,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/enel.js",
+                         "filename":  "providers/izlelan/providers/enel.js",
                          "enabled":  true
                      },
                      {
@@ -911,7 +911,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/crocodile.js",
+                         "filename":  "providers/izlelan/providers/crocodile.js",
                          "enabled":  true
                      },
                      {
@@ -923,7 +923,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "izlelan/providers/xebec.js",
+                         "filename":  "providers/izlelan/providers/xebec.js",
                          "enabled":  true
                      },
                      {
@@ -936,7 +936,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/shiki.js",
+                         "filename":  "providers/izlelan/providers/shiki.js",
                          "enabled":  true
                      },
                      {
@@ -948,7 +948,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "izlelan/providers/garp.js",
+                         "filename":  "providers/izlelan/providers/garp.js",
                          "enabled":  true
                      },
                      {
@@ -960,7 +960,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "izlelan/providers/ryuma.js",
+                         "filename":  "providers/izlelan/providers/ryuma.js",
                          "enabled":  true
                      },
                      {
@@ -974,7 +974,7 @@
                                                 "series",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/turkdizi.js",
+                         "filename":  "providers/izlelan/providers/turkdizi.js",
                          "enabled":  true
                      },
                      {
@@ -987,7 +987,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/kalgara.js",
+                         "filename":  "providers/izlelan/providers/kalgara.js",
                          "enabled":  true
                      },
                      {
@@ -1000,7 +1000,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/shanks.js",
+                         "filename":  "providers/izlelan/providers/shanks.js",
                          "enabled":  true
                      },
                      {
@@ -1012,7 +1012,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/sengoku.js",
+                         "filename":  "providers/izlelan/providers/sengoku.js",
                          "enabled":  true
                      },
                      {
@@ -1025,7 +1025,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/katakuri.js",
+                         "filename":  "providers/izlelan/providers/katakuri.js",
                          "enabled":  true
                      },
                      {
@@ -1038,7 +1038,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/mihawk.js",
+                         "filename":  "providers/izlelan/providers/mihawk.js",
                          "enabled":  true
                      },
                      {
@@ -1051,7 +1051,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/bogard.js",
+                         "filename":  "providers/izlelan/providers/bogard.js",
                          "enabled":  true
                      },
                      {
@@ -1063,7 +1063,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/saul.js",
+                         "filename":  "providers/izlelan/providers/saul.js",
                          "enabled":  true
                      },
                      {
@@ -1076,7 +1076,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/noland.js",
+                         "filename":  "providers/izlelan/providers/noland.js",
                          "enabled":  true
                      },
                      {
@@ -1089,7 +1089,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/clover.js",
+                         "filename":  "providers/izlelan/providers/clover.js",
                          "enabled":  true
                      },
                      {
@@ -1102,7 +1102,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/doflamingo.js",
+                         "filename":  "providers/izlelan/providers/doflamingo.js",
                          "enabled":  true
                      },
                      {
@@ -1115,7 +1115,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/roger.js",
+                         "filename":  "providers/izlelan/providers/roger.js",
                          "enabled":  true
                      },
                      {
@@ -1128,7 +1128,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/teach.js",
+                         "filename":  "providers/izlelan/providers/teach.js",
                          "enabled":  true
                      },
                      {
@@ -1140,7 +1140,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "izlelan/providers/kuzan.js",
+                         "filename":  "providers/izlelan/providers/kuzan.js",
                          "enabled":  true
                      },
                      {
@@ -1153,7 +1153,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/dragon.js",
+                         "filename":  "providers/izlelan/providers/dragon.js",
                          "enabled":  true
                      },
                      {
@@ -1166,7 +1166,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/kaido.js",
+                         "filename":  "providers/izlelan/providers/kaido.js",
                          "enabled":  true
                      },
                      {
@@ -1179,7 +1179,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/fujitora.js",
+                         "filename":  "providers/izlelan/providers/fujitora.js",
                          "enabled":  true
                      },
                      {
@@ -1192,7 +1192,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/vivi.js",
+                         "filename":  "providers/izlelan/providers/vivi.js",
                          "enabled":  true
                      },
                      {
@@ -1205,7 +1205,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/lucci.js",
+                         "filename":  "providers/izlelan/providers/lucci.js",
                          "enabled":  true
                      },
                      {
@@ -1218,7 +1218,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/lili.js",
+                         "filename":  "providers/izlelan/providers/lili.js",
                          "enabled":  true
                      },
                      {
@@ -1231,7 +1231,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/law.js",
+                         "filename":  "providers/izlelan/providers/law.js",
                          "enabled":  true
                      },
                      {
@@ -1244,7 +1244,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/kuma.js",
+                         "filename":  "providers/izlelan/providers/kuma.js",
                          "enabled":  true
                      },
                      {
@@ -1257,7 +1257,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/beckman.js",
+                         "filename":  "providers/izlelan/providers/beckman.js",
                          "enabled":  true
                      },
                      {
@@ -1270,7 +1270,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/rayleigh.js",
+                         "filename":  "providers/izlelan/providers/rayleigh.js",
                          "enabled":  true
                      },
                      {
@@ -1283,7 +1283,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/gorosei.js",
+                         "filename":  "providers/izlelan/providers/gorosei.js",
                          "enabled":  true
                      },
                      {
@@ -1296,7 +1296,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/koby.js",
+                         "filename":  "providers/izlelan/providers/koby.js",
                          "enabled":  true
                      },
                      {
@@ -1309,7 +1309,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/hancock.js",
+                         "filename":  "providers/izlelan/providers/hancock.js",
                          "enabled":  true
                      },
                      {
@@ -1322,7 +1322,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/ace.js",
+                         "filename":  "providers/izlelan/providers/ace.js",
                          "enabled":  true
                      },
                      {
@@ -1335,7 +1335,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/marco.js",
+                         "filename":  "providers/izlelan/providers/marco.js",
                          "enabled":  true
                      },
                      {
@@ -1348,7 +1348,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/urouge.js",
+                         "filename":  "providers/izlelan/providers/urouge.js",
                          "enabled":  true
                      },
                      {
@@ -1361,7 +1361,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/jinbe.js",
+                         "filename":  "providers/izlelan/providers/jinbe.js",
                          "enabled":  true
                      },
                      {
@@ -1374,7 +1374,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "izlelan/providers/loki.js",
+                         "filename":  "providers/izlelan/providers/loki.js",
                          "enabled":  true
                      },
                      {
@@ -1387,7 +1387,7 @@
                                                 "tv",
                                                 "movie"
                                             ],
-                         "filename":  "patron/providers/patronAsyaAnimeleri.js",
+                         "filename":  "providers/patron/providers/patronAsyaAnimeleri.js",
                          "enabled":  true,
                          "logo":  "https://www.google.com/s2/favicons?domain=asyaanimeleri.top\u0026sz=%size%",
                          "contentLanguage":  [
@@ -1413,7 +1413,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "patron/providers/patronFilmMakinesi.js",
+                         "filename":  "providers/patron/providers/patronFilmMakinesi.js",
                          "enabled":  true,
                          "logo":  "https://www.google.com/s2/favicons?domain=filmmakinesi.film\u0026sz=%size%",
                          "contentLanguage":  [
@@ -1439,7 +1439,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "patron/providers/patronMulti.js",
+                         "filename":  "providers/patron/providers/patronMulti.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -1465,7 +1465,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "patron/providers/patrondortkhd.js",
+                         "filename":  "providers/patron/providers/patrondortkhd.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -1493,7 +1493,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "patron/providers/patronhdfcehennemi.js",
+                         "filename":  "providers/patron/providers/patronhdfcehennemi.js",
                          "enabled":  true,
                          "logo":  "https://www.google.com/s2/favicons?domain=hdfilmcehennemi.com\u0026sz=%size%",
                          "contentLanguage":  [
@@ -1519,7 +1519,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "patron/providers/patronSinewix.js",
+                         "filename":  "providers/patron/providers/patronSinewix.js",
                          "enabled":  true,
                          "logo":  "https://ydfvfdizipanel.ru/favicon.ico",
                          "contentLanguage":  [
@@ -1546,7 +1546,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "patron/providers/patronDizipal.js",
+                         "filename":  "providers/patron/providers/patronDizipal.js",
                          "enabled":  true,
                          "logo":  "https://www.google.com/s2/favicons?domain=dizipal2063.com\u0026sz=64",
                          "contentLanguage":  [
@@ -1573,7 +1573,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "patron/providers/patronDiziyou.js",
+                         "filename":  "providers/patron/providers/patronDiziyou.js",
                          "enabled":  true,
                          "logo":  "https://www.google.com/s2/favicons?domain=diziyou.one\u0026sz=64",
                          "contentLanguage":  [
@@ -1601,7 +1601,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "patron/providers/patronFullHDFilmizlesene.js",
+                         "filename":  "providers/patron/providers/patronFullHDFilmizlesene.js",
                          "enabled":  true,
                          "logo":  "https://www.google.com/s2/favicons?domain=fullhdfilmizlesene.now\u0026sz=64",
                          "contentLanguage":  [
@@ -1628,7 +1628,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "patron/providers/patronJetFilmizle.js",
+                         "filename":  "providers/patron/providers/patronJetFilmizle.js",
                          "enabled":  true,
                          "logo":  "https://www.google.com/s2/favicons?domain=jetfilmizle.com\u0026sz=64",
                          "contentLanguage":  [
@@ -1656,7 +1656,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "patron/providers/patronSelcukFlix.js",
+                         "filename":  "providers/patron/providers/patronSelcukFlix.js",
                          "enabled":  true,
                          "logo":  "https://www.google.com/s2/favicons?domain=selcukflix.app\u0026sz=64",
                          "contentLanguage":  [
@@ -1683,7 +1683,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-dizibox.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-dizibox.js",
                          "enabled":  true,
                          "hasSettings":  true,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1710,7 +1710,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-vidup.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-vidup.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1738,7 +1738,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-hexa.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-hexa.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1766,7 +1766,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-vidfastpro.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-vidfastpro.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1794,7 +1794,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-vidcore.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-vidcore.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1822,7 +1822,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-xpass.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-xpass.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1849,7 +1849,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-filmmodu.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-filmmodu.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1875,7 +1875,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-dizimom.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-dizimom.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1902,7 +1902,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-setfilmizle.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-setfilmizle.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1930,7 +1930,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-filmmakinesi.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-filmmakinesi.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1957,7 +1957,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-hdfilmcehennemi.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-hdfilmcehennemi.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -1984,7 +1984,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-superfilmizle.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-superfilmizle.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -2010,7 +2010,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-filmizyon.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-filmizyon.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -2037,7 +2037,7 @@
                                                 "tv",
                                                 "anime"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-hdfilmdelisi.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-hdfilmdelisi.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -2064,7 +2064,7 @@
                                                 "tv",
                                                 "anime"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-powersinema.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-powersinema.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -2092,7 +2092,7 @@
                                                 "tv",
                                                 "anime"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-animecix.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-animecix.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -2121,7 +2121,7 @@
                                                 "tv",
                                                 "anime"
                                             ],
-                         "filename":  "wiosinema/providers/wiosinema-cizgimax.js",
+                         "filename":  "providers/wiosinema/providers/wiosinema-cizgimax.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -2148,7 +2148,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-clipbox.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-clipbox.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/WioSinema/main/assets/logo-20261004.png?rev=2",
@@ -2174,7 +2174,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-cinestream.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-cinestream.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/SaurabhKaperwan/CSX/master/CineStream/icon.png",
@@ -2201,7 +2201,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-mapple.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-mapple.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://raw.githubusercontent.com/Wiojelt/test/builds/logos/mapple.png",
@@ -2228,7 +2228,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-bingebang.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-bingebang.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://bingebang.tv/icon-512.png",
@@ -2255,7 +2255,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-cinecat.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-cinecat.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://cinecat.eu/android-chrome-192x192.png?v=3",
@@ -2282,7 +2282,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-flixnetwork.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-flixnetwork.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://www.google.com/s2/favicons?domain=flixnetwork.is\u0026sz=128",
@@ -2309,7 +2309,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-watch2movies.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-watch2movies.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://www.google.com/s2/favicons?domain=movies2watch.watch\u0026sz=128",
@@ -2336,7 +2336,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-7reels.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-7reels.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://7reels.cc/7R.ico",
@@ -2363,7 +2363,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-velarium.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-velarium.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://www.google.com/s2/favicons?domain=velarium.cc\u0026sz=128",
@@ -2390,7 +2390,7 @@
                                                 "tv",
                                                 "anime"
                                             ],
-                         "filename":  "wiocinema/wiocinema/providers/wiocinema-newtane.js",
+                         "filename":  "providers/wiocinema/wiocinema/providers/wiocinema-newtane.js",
                          "enabled":  true,
                          "hasSettings":  false,
                          "logo":  "https://tv.newtane.com/newtv-logo.png",
@@ -2410,8 +2410,8 @@
                      {
                          "id":  "dexter-dexterpw",
                          "name":  "Dexter.pw",
-                         "version":  "1.2.0",
-                         "filename":  "dexter/providers/dexterpw.js",
+                         "version":  "1.3.0",
+                         "filename":  "providers/dexter/providers/dexterpw.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2423,7 +2423,7 @@
                          "id":  "kmmovies",
                          "name":  "KMMovies",
                          "version":  "1.3.1",
-                         "filename":  "dexter/providers/kmmovies.js",
+                         "filename":  "providers/dexter/providers/kmmovies.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2444,7 +2444,7 @@
                          "name":  "YTS",
                          "version":  "1.2.0",
                          "description":  "YTS torrent provider (magnet, debrid gerektirir)",
-                         "filename":  "dexter/providers/yts.js",
+                         "filename":  "providers/dexter/providers/yts.js",
                          "supportedTypes":  [
                                                 "movie"
                                             ],
@@ -2461,7 +2461,7 @@
                          "id":  "vidcloud",
                          "name":  "VidCloud",
                          "version":  "1.0.2",
-                         "filename":  "dexter/providers/vidcloud.js",
+                         "filename":  "providers/dexter/providers/vidcloud.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2480,7 +2480,7 @@
                          "name":  "NetMirror [dexter]",
                          "version":  "1.0.1",
                          "description":  "NetMirror  TMDB ID ile film ve dizi akışları (720p+), çoklu dilde ses varyantları ve kaynakta varsa altyazılar",
-                         "filename":  "dexter/providers/justnet.js",
+                         "filename":  "providers/dexter/providers/justnet.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2501,7 +2501,7 @@
                          "name":  "NetMirror [dexter]",
                          "version":  "3.4.0",
                          "description":  "NetMirror otp.php usertoken ile imzalı HLS master, film ve dizi. İmzasız isteklerde sunucunun döndürdüğü abuse videosu in=unknown kontrolüyle elenir.",
-                         "filename":  "dexter/providers/soryn.js",
+                         "filename":  "providers/dexter/providers/soryn.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2522,7 +2522,7 @@
                          "name":  "PopWatch",
                          "version":  "1.1.0",
                          "description":  "Kendi scraper ağı (7 kaynak); film + dizi, SRT altyazı",
-                         "filename":  "dexter/providers/popwatch.js",
+                         "filename":  "providers/dexter/providers/popwatch.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2541,7 +2541,7 @@
                          "name":  "Vidlove",
                          "version":  "1.0.1",
                          "description":  "moviebox2/vidapi kaynak ağı; 4K\u0027ya kadar, çok dilli VTT altyazı",
-                         "filename":  "dexter/providers/vidlove.js",
+                         "filename":  "providers/dexter/providers/vidlove.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2560,7 +2560,7 @@
                          "name":  "VidRift",
                          "version":  "1.0.3",
                          "description":  "Orion altyapısı; HEVC HLS, çok dilli dublaj seçenekleri",
-                         "filename":  "dexter/providers/vidrift.js",
+                         "filename":  "providers/dexter/providers/vidrift.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2579,7 +2579,7 @@
                          "name":  "VidBolt",
                          "version":  "1.0.6",
                          "description":  "1080p HLS; HLS içinde 10 dilde ses + 5 altyazı",
-                         "filename":  "dexter/providers/vidbolt.js",
+                         "filename":  "providers/dexter/providers/vidbolt.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2598,7 +2598,7 @@
                          "name":  "ThugTV",
                          "version":  "1.0.3",
                          "description":  "Castle/Bishop/Knight sunucuları; HLS + MP4, çok dilli altyazı",
-                         "filename":  "dexter/providers/thugtv.js",
+                         "filename":  "providers/dexter/providers/thugtv.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2618,7 +2618,7 @@
                          "name":  "123Movies",
                          "version":  "1.1.0",
                          "description":  "aoneroom altyapısı; 1080p\u0027ye kadar MP4, SRT altyazı",
-                         "filename":  "dexter/providers/aoneroom.js",
+                         "filename":  "providers/dexter/providers/aoneroom.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2637,7 +2637,7 @@
                          "name":  "VixSrc",
                          "version":  "1.0.4",
                          "description":  "İtalyanca/İngilizce çift sesli HLS; 6+ dilde VTT altyazı",
-                         "filename":  "dexter/providers/vixsrc.js",
+                         "filename":  "providers/dexter/providers/vixsrc.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2657,7 +2657,7 @@
                          "name":  "VidRock",
                          "version":  "1.0.2",
                          "description":  "9 sunucu (Luna/Orion/…); 1080p\u0027ye kadar HLS",
-                         "filename":  "dexter/providers/vidrock.js",
+                         "filename":  "providers/dexter/providers/vidrock.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2675,7 +2675,7 @@
                          "id":  "4khdhub",
                          "name":  "4KHDHub",
                          "version":  "1.1.0",
-                         "filename":  "dexter/providers/4khdhub.js",
+                         "filename":  "providers/dexter/providers/4khdhub.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2696,7 +2696,7 @@
                          "name":  "4KHD Club",
                          "version":  "1.2.1",
                          "description":  "4K-HD.Club arşivi; film + dizi; TakeFile direkt MKV/MP4/M4V/WebM/AVI/TS, kalite ve video/ses/HDR/altyazı bilgileri.",
-                         "filename":  "dexter/providers/4khdclub.js",
+                         "filename":  "providers/dexter/providers/4khdclub.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2720,7 +2720,7 @@
                          "name":  "MoviesDrive",
                          "version":  "1.0.9",
                          "description":  "MoviesDrive arşivi; HubCloud üzerinden R2 doğrudan MKV, film + dizi",
-                         "filename":  "dexter/providers/moviesdrive.js",
+                         "filename":  "providers/dexter/providers/moviesdrive.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2741,7 +2741,7 @@
                          "name":  "UHDMovies",
                          "version":  "1.2.2",
                          "description":  "UHDMovies.us.org; thenaukriadda/driveseed zincirini çözüp doğrudan Google video (MKV) linki verir. Film + dizi.",
-                         "filename":  "dexter/providers/uhdmovies.js",
+                         "filename":  "providers/dexter/providers/uhdmovies.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2762,7 +2762,7 @@
                          "name":  "FrameX TV",
                          "version":  "1.2.0",
                          "description":  "FrameX TV API; direct kaynaklar önce, düşük çözünürlükler filtreli, codec/bitrate/boyut zenginleştirme, çok dilli VTT altyazı",
-                         "filename":  "dexter/providers/framextv.js",
+                         "filename":  "providers/dexter/providers/framextv.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2782,7 +2782,7 @@
                          "name":  "TungTube",
                          "version":  "1.3.0",
                          "description":  "media.tung.download (TungTube); indexer + önbellek listesi, /api/play ile hazır dosya, doğrudan MP4/MKV, codec/ses/HDR etiketleri ve ortalama Mbps, çok dilli VTT altyazı",
-                         "filename":  "dexter/providers/tungtube.js",
+                         "filename":  "providers/dexter/providers/tungtube.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2808,7 +2808,7 @@
                                                 "series",
                                                 "tv"
                                             ],
-                         "filename":  "jasoelys/providers/animecix.js",
+                         "filename":  "providers/jasoelys/providers/animecix.js",
                          "enabled":  true,
                          "formats":  [
                                          "mp4"
@@ -2824,7 +2824,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "jasoelys/providers/selcukflix.js",
+                         "filename":  "providers/jasoelys/providers/selcukflix.js",
                          "enabled":  true,
                          "formats":  [
                                          "m3u8"
@@ -2840,7 +2840,7 @@
                                                 "series",
                                                 "tv"
                                             ],
-                         "filename":  "jasoelys/providers/dizibox.js",
+                         "filename":  "providers/jasoelys/providers/dizibox.js",
                          "enabled":  true,
                          "formats":  [
                                          "m3u8"
@@ -2857,7 +2857,7 @@
                                                 "series",
                                                 "tv"
                                             ],
-                         "filename":  "jasoelys/providers/dizibal.js",
+                         "filename":  "providers/jasoelys/providers/dizibal.js",
                          "enabled":  true,
                          "formats":  [
                                          "m3u8"
@@ -2873,7 +2873,7 @@
                                                 "series",
                                                 "tv"
                                             ],
-                         "filename":  "jasoelys/providers/dizilla.js",
+                         "filename":  "providers/jasoelys/providers/dizilla.js",
                          "enabled":  true,
                          "formats":  [
                                          "m3u8"
@@ -2888,7 +2888,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "jasoelys/providers/fullhdfilmizlesene.js",
+                         "filename":  "providers/jasoelys/providers/fullhdfilmizlesene.js",
                          "enabled":  true,
                          "formats":  [
                                          "m3u8"
@@ -2904,7 +2904,7 @@
                                                 "series",
                                                 "tv"
                                             ],
-                         "filename":  "jasoelys/providers/openanime.js",
+                         "filename":  "providers/jasoelys/providers/openanime.js",
                          "enabled":  true,
                          "formats":  [
                                          "mp4"
@@ -2915,7 +2915,7 @@
                          "name":  "Nuvio TR HD",
                          "version":  "2.0.6",
                          "description":  "Film ve diziler için online yayın, MP4/MKV indirme ve Türkçe/İngilizce altyazı seçenekleri.",
-                         "filename":  "burhanb3/providers/nuvio-tr-hd.js",
+                         "filename":  "providers/burhanb3/providers/nuvio-tr-hd.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2942,7 +2942,7 @@
                          "name":  "Nuvio TR HD · Anime",
                          "version":  "2.0.6",
                          "description":  "Anime filmleri ve bölümleri için farklı kalitelerde kaynaklar ve Türkçe/İngilizce altyazılar.",
-                         "filename":  "burhanb3/providers/nuvio-tr-hd-anime.js",
+                         "filename":  "providers/burhanb3/providers/nuvio-tr-hd-anime.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -2969,7 +2969,7 @@
                          "name":  "Nuvio TR HD · Ek Anime",
                          "version":  "2.0.6",
                          "description":  "Anime bölümleri için ek MP4 kaynakları. Mevcut Anime sağlayıcısıyla birlikte kullanılabilir.",
-                         "filename":  "burhanb3/providers/nuvio-tr-hd-extra-anime.js",
+                         "filename":  "providers/burhanb3/providers/nuvio-tr-hd-extra-anime.js",
                          "supportedTypes":  [
                                                 "tv"
                                             ],
@@ -2993,7 +2993,7 @@
                          "name":  "Nuvio TR HD · Hızlı İzle",
                          "version":  "2.0.6",
                          "description":  "Film, dizi ve anime için bağımsız online arama. Ana dosya araması sürerken izleme alternatifleri sunar.",
-                         "filename":  "burhanb3/providers/nuvio-tr-hd-fast-online.js",
+                         "filename":  "providers/burhanb3/providers/nuvio-tr-hd-fast-online.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -3018,7 +3018,7 @@
                          "name":  "Nuvio TR HD · Goojara",
                          "version":  "2.0.6",
                          "description":  "Film ve diziler için bağımsız Goojara MP4 taraması. Dönen CDN düğümleri yanıt vermezse ana sağlayıcıdaki sonuçlar etkilenmez.",
-                         "filename":  "burhanb3/providers/nuvio-tr-hd-goojara.js",
+                         "filename":  "providers/burhanb3/providers/nuvio-tr-hd-goojara.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -3043,7 +3043,7 @@
                          "name":  "Nuvio TR HD · HDRezka",
                          "version":  "2.0.6",
                          "description":  "Film ve diziler için bağımsız HDRezka MP4 taraması (farklı boyutlar, mevcut TR/EN altyazılar). Bir CDN düğümü yanıt vermezse ana sağlayıcıdaki sonuçlar etkilenmez.",
-                         "filename":  "burhanb3/providers/nuvio-tr-hd-hdrezka.js",
+                         "filename":  "providers/burhanb3/providers/nuvio-tr-hd-hdrezka.js",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
@@ -3068,7 +3068,7 @@
                          "name":  "Nuvio TR HD · CizgiMax",
                          "version":  "2.0.6",
                          "description":  "Animasyon diziler (anime hariç) için bağımsız CizgiMax taraması: Türkçe dublajlı bölüm MP4 dosyaları ve online izleme. Site yanıt vermezse ana sağlayıcıdaki sonuçlar etkilenmez.",
-                         "filename":  "burhanb3/providers/nuvio-tr-hd-cizgimax.js",
+                         "filename":  "providers/burhanb3/providers/nuvio-tr-hd-cizgimax.js",
                          "supportedTypes":  [
                                                 "tv"
                                             ],
@@ -3097,7 +3097,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizipal.js",
+                         "filename":  "providers/cvnflix/providers/dizipal.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3123,7 +3123,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizipal-alternatif.js",
+                         "filename":  "providers/cvnflix/providers/dizipal-alternatif.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3148,7 +3148,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizipalhub.js",
+                         "filename":  "providers/cvnflix/providers/dizipalhub.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3174,7 +3174,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/hdfilmcehennemi.js",
+                         "filename":  "providers/cvnflix/providers/hdfilmcehennemi.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3200,7 +3200,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/filmmakinesi.js",
+                         "filename":  "providers/cvnflix/providers/filmmakinesi.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3225,7 +3225,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizilla.js",
+                         "filename":  "providers/cvnflix/providers/dizilla.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3250,7 +3250,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "cvnflix/providers/webteizle.js",
+                         "filename":  "providers/cvnflix/providers/webteizle.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3275,7 +3275,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizibox.js",
+                         "filename":  "providers/cvnflix/providers/dizibox.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3301,7 +3301,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizisol.js",
+                         "filename":  "providers/cvnflix/providers/dizisol.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3327,7 +3327,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/ddizi.js",
+                         "filename":  "providers/cvnflix/providers/ddizi.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3352,7 +3352,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/diziyou.js",
+                         "filename":  "providers/cvnflix/providers/diziyou.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3377,7 +3377,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizibol.js",
+                         "filename":  "providers/cvnflix/providers/dizibol.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3402,7 +3402,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizigom.js",
+                         "filename":  "providers/cvnflix/providers/dizigom.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3428,7 +3428,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizipod.js",
+                         "filename":  "providers/cvnflix/providers/dizipod.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3453,7 +3453,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/trdiziizle.js",
+                         "filename":  "providers/cvnflix/providers/trdiziizle.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3479,7 +3479,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/dizikorea.js",
+                         "filename":  "providers/cvnflix/providers/dizikorea.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3504,7 +3504,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/diziasia.js",
+                         "filename":  "providers/cvnflix/providers/diziasia.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3530,7 +3530,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/asyawatch.js",
+                         "filename":  "providers/cvnflix/providers/asyawatch.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3556,7 +3556,7 @@
                                                 "movie",
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/webdramaturkey.js",
+                         "filename":  "providers/cvnflix/providers/webdramaturkey.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3581,7 +3581,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/asyaanimeleri.js",
+                         "filename":  "providers/cvnflix/providers/asyaanimeleri.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3606,7 +3606,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/animexe.js",
+                         "filename":  "providers/cvnflix/providers/animexe.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3631,7 +3631,7 @@
                          "supportedTypes":  [
                                                 "tv"
                                             ],
-                         "filename":  "cvnflix/providers/anizm.js",
+                         "filename":  "providers/cvnflix/providers/anizm.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3656,7 +3656,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "cvnflix/providers/hdfilmizlebest.js",
+                         "filename":  "providers/cvnflix/providers/hdfilmizlebest.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3681,7 +3681,7 @@
                          "supportedTypes":  [
                                                 "movie"
                                             ],
-                         "filename":  "cvnflix/providers/powersinema.js",
+                         "filename":  "providers/cvnflix/providers/powersinema.js",
                          "enabled":  true,
                          "logo":  "",
                          "contentLanguage":  [
@@ -3703,7 +3703,7 @@
                          "description":  "Kool Türk kanalları.",
                          "logo":  "https://img.icons8.com/color/452/dog.png",
                          "version":  "0.1.0",
-                         "filename":  "tvmatik/providers/kool.js",
+                         "filename":  "providers/tvmatik/providers/kool.js",
                          "supportedTypes":  [
                                                 "tv"
                                             ],
@@ -3856,7 +3856,7 @@
                          "description":  "TvVoo Türk kanalları.",
                          "logo":  "https://i.imgur.com/miRBJ2B.png",
                          "version":  "0.1.0",
-                         "filename":  "tvmatik/providers/tvvoo.js",
+                         "filename":  "providers/tvmatik/providers/tvvoo.js",
                          "pluginType":  "livetv",
                          "supportedTypes":  [
                                                 "tv"

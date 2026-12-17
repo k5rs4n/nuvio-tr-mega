@@ -9,8 +9,14 @@
   var BASE_URL = "https://dexter.pw";
   var REQUEST_TIMEOUT = 12000;
   var M3U8_TIMEOUT = 8000;
+  var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.7977.167 Safari/537.36";
+  var MEDIA_HEADERS = { "Referer": "https://dexter.pw/", "User-Agent": UA };
 
   function fetchWithTimeout(url, options, timeout) {
+    // Bazi runtime'larda setTimeout olmayabilir; timeout'suz fetch'e dus.
+    if (typeof setTimeout !== "function" || typeof clearTimeout !== "function") {
+      return fetch(url, options || {});
+    }
     timeout = timeout || REQUEST_TIMEOUT;
     var timer = null;
     var timeoutPromise = new Promise(function (_, reject) {
@@ -59,7 +65,7 @@
     }
     return fetchWithTimeout(url, {
       headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "User-Agent": UA,
         "Accept": "application/json",
         "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
         "Referer": "https://dexter.pw"
@@ -96,7 +102,7 @@
 
   function fetchPassToken(serverId) {
     if (!serverId) return Promise.resolve(null);
-    var ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.7977.167 Safari/537.36";
+    var ua = UA;
     var passUrl = BASE_URL + "/api/s/" + encodeURIComponent(serverId) + "/pass.js?c=__p731x3jjr83&_=" + Date.now();
     var g = (typeof globalThis !== "undefined") ? globalThis : this;
     var canPlayType = function (t) { };
@@ -144,22 +150,19 @@
     relativeUrl = relativeUrl.trim();
     if (/^https?:\/\//i.test(relativeUrl)) return relativeUrl;
     if (relativeUrl.indexOf("//") === 0) return "https:" + relativeUrl;
-    try {
-      return new URL(relativeUrl, baseUrl).href;
-    } catch (e) {
-      if (relativeUrl.charAt(0) === "/") {
-        var m = baseUrl.match(/^(https?:\/\/[^\/]+)/i);
-        if (m) return m[1] + relativeUrl;
-      }
-      var lastSlash = baseUrl.lastIndexOf("/");
-      if (lastSlash !== -1) return baseUrl.substring(0, lastSlash + 1) + relativeUrl;
-      return relativeUrl;
+    // Hermes/QuickJS ortaminda URL nesnesi olmayabilir; elle coz.
+    if (relativeUrl.charAt(0) === "/") {
+      var m = baseUrl.match(/^(https?:\/\/[^\/]+)/i);
+      if (m) return m[1] + relativeUrl;
     }
+    var lastSlash = baseUrl.lastIndexOf("/");
+    if (lastSlash !== -1) return baseUrl.substring(0, lastSlash + 1) + relativeUrl;
+    return relativeUrl;
   }
 
   function qualityFromHeight(height) {
     if (height >= 2160) return "4K";
-    if (height >= 1440) return "2K";
+    if (height >= 1440) return "1440p";
     if (height >= 1080) return "1080p";
     if (height >= 720) return "720p";
     if (height >= 480) return "480p";
@@ -196,6 +199,7 @@
         if (!source || typeof source.url !== "string") return null;
         var kind = String(source.kind || "").toLowerCase();
         var rawUrl = source.url;
+        // Embed oynaticilar (cinesrc/vidfast) korumali; dogrudan HLS'e cevrilemez, atlanir.
         if (kind === "embed" || kind === "player" || kind === "html") return null;
 
         var isHls = kind === "hls" || kind === "m3u8" || /\.m3u8(?:$|[?#])/i.test(rawUrl);
@@ -221,6 +225,7 @@
             isM3u8: false,
             provider: "dexter",
             type: "direct",
+            headers: MEDIA_HEADERS,
             subtitles: subtitles
           });
           return null;
@@ -235,6 +240,7 @@
             isM3u8: false,
             provider: "dexter",
             type: "dash",
+            headers: MEDIA_HEADERS,
             subtitles: subtitles
           });
           return null;
@@ -255,12 +261,13 @@
             isM3u8: true,
             provider: "dexter",
             type: "hls",
+            headers: MEDIA_HEADERS,
             subtitles: subtitles
           });
 
           return fetchWithTimeout(hlsUrl, {
             headers: {
-              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.7977.167 Safari/537.36",
+              "User-Agent": UA,
               "Referer": "https://dexter.pw/",
               "Accept": "*/*"
             }
@@ -297,6 +304,7 @@
                 isM3u8: true,
                 provider: "dexter",
                 type: "hls",
+                headers: MEDIA_HEADERS,
                 subtitles: subtitles
               });
             });
