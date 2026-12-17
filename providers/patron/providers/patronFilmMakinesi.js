@@ -1,3 +1,40 @@
+/* Resolve IMDb tt ids before TMDB /movie or /tv requests. */
+(function () {
+  if (typeof globalThis === "undefined" || typeof globalThis.fetch !== "function" || globalThis.__nuvioResolveImdbFetch) return;
+  var orig = globalThis.fetch;
+  globalThis.__nuvioResolveImdbFetch = true;
+  var cache = {};
+  globalThis.fetch = function (input, init) {
+    if (typeof input !== "string") return orig.apply(this, arguments);
+    var match = input.match(/^(https:\/\/api\.themoviedb\.org\/3)\/(movie|tv|series)\/(tt\d+)(\/[^?]*)?(\?.*)?$/i);
+    if (!match) return orig.apply(this, arguments);
+    var base = match[1];
+    var kind = match[2].toLowerCase() === "movie" ? "movie" : "tv";
+    var imdb = match[3];
+    var extra = match[4] || "";
+    var query = match[5] || "";
+    var keyMatch = query.match(/[?&]api_key=([^&]+)/);
+    if (!keyMatch) return orig.apply(this, arguments);
+    var key = decodeURIComponent(keyMatch[1]);
+    var cacheKey = kind + ":" + imdb.toLowerCase() + ":" + key;
+    if (!cache[cacheKey]) {
+      cache[cacheKey] = orig(base + "/find/" + encodeURIComponent(imdb) + "?api_key=" + encodeURIComponent(key) + "&external_source=imdb_id").then(function (res) {
+        return res && res.json ? res.json() : null;
+      }).then(function (data) {
+        var list = kind === "movie" ? ((data && data.movie_results) || []) : ((data && data.tv_results) || []);
+        if (!list.length) list = ((data && data.tv_results) || []).concat((data && data.movie_results) || []);
+        return list[0] && list[0].id ? String(list[0].id) : "";
+      }).catch(function () { return ""; });
+    }
+    var self = this;
+    var args = arguments;
+    return cache[cacheKey].then(function (id) {
+      if (!id) return orig.apply(self, args);
+      return orig.call(self, base + "/" + kind + "/" + id + extra + query, init);
+    });
+  };
+})();
+
 /**
  * patronFilmMakinesi - Built from src/patronFilmMakinesi/
  * Generated: 2026-10-09T18:01:37.227Z
@@ -81,7 +118,7 @@ var PROVIDER_NAME = "PatronFilmMakinesi";
 var GITHUB_KEY = "filmmakinesi";
 var GITHUB_URL = "https://raw.githubusercontent.com/patr0nq/veriler/refs/heads/main/siteurl.txt";
 var KNOWN_DOMAINS = [
-  "https://filmmakinesi.to/"
+  "https://filmmakinesi.co/"
 ];
 var UA_BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 var UA_OKHTTP = "okhttp/4.9.2";
@@ -573,7 +610,7 @@ function extractStreams(tmdbId, mediaType, season, episode) {
       console.log(`[${PROVIDER_NAME}] [2/4] HTML aramas\u0131 yap\u0131l\u0131yor (${imdbFull})...`);
       let contentUrl = null;
       try {
-        const searchRes = yield fetch(`${baseUrl}/arama/?s=${encodeURIComponent(imdbFull)}`, {
+        const searchRes = yield fetch(`${baseUrl}/?s=${encodeURIComponent(imdbFull)}`, {
           headers: { "User-Agent": UA_BROWSER, "Referer": baseUrl + "/" },
           signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(5e3) : void 0
         });

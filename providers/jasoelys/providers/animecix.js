@@ -631,9 +631,15 @@ function search(query) {
     .then(function (d) { return d && d.results ? d.results : []; });
 }
 
-function pick(results, tmdbId) {
+function pick(results, tmdbId, imdbId) {
+  var tmdb = String(tmdbId == null ? '' : tmdbId).replace(/^tmdb:/i, '').trim();
+  var imdb = String(imdbId == null ? '' : imdbId).trim().toLowerCase();
   for (var i = 0; i < results.length; i++) {
-    if (results[i] && String(results[i].tmdb_id) === String(tmdbId)) return results[i];
+    var row = results[i];
+    if (!row) continue;
+    if (/^\d+$/.test(tmdb) && String(row.tmdb_id) === tmdb) return row;
+    var rowImdb = String(row.imdb_id || row.imdb || '').trim().toLowerCase();
+    if (/^tt\d+$/.test(imdb) && rowImdb === imdb) return row;
   }
   return null;
 }
@@ -849,7 +855,9 @@ function getStreams(tmdbId, mediaType, season, episode) {
     function step() {
       if (i >= queries.length) return Promise.resolve(null);
       return search(queries[i++]).then(function (res) {
-        var hit = pick(res, id);
+        var numeric = tmdb && /^\d+$/.test(String(tmdb.id || '')) ? String(tmdb.id) : (/^\d+$/.test(id) ? id : '');
+        var imdb = (tmdb && tmdb.imdb) || (/^tt\d+$/i.test(id) ? id : '');
+        var hit = pick(res, numeric, imdb);
         return hit || step();
       });
     }

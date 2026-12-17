@@ -1,3 +1,40 @@
+/* Resolve IMDb tt ids before TMDB /movie or /tv requests. */
+(function () {
+  if (typeof globalThis === "undefined" || typeof globalThis.fetch !== "function" || globalThis.__nuvioResolveImdbFetch) return;
+  var orig = globalThis.fetch;
+  globalThis.__nuvioResolveImdbFetch = true;
+  var cache = {};
+  globalThis.fetch = function (input, init) {
+    if (typeof input !== "string") return orig.apply(this, arguments);
+    var match = input.match(/^(https:\/\/api\.themoviedb\.org\/3)\/(movie|tv|series)\/(tt\d+)(\/[^?]*)?(\?.*)?$/i);
+    if (!match) return orig.apply(this, arguments);
+    var base = match[1];
+    var kind = match[2].toLowerCase() === "movie" ? "movie" : "tv";
+    var imdb = match[3];
+    var extra = match[4] || "";
+    var query = match[5] || "";
+    var keyMatch = query.match(/[?&]api_key=([^&]+)/);
+    if (!keyMatch) return orig.apply(this, arguments);
+    var key = decodeURIComponent(keyMatch[1]);
+    var cacheKey = kind + ":" + imdb.toLowerCase() + ":" + key;
+    if (!cache[cacheKey]) {
+      cache[cacheKey] = orig(base + "/find/" + encodeURIComponent(imdb) + "?api_key=" + encodeURIComponent(key) + "&external_source=imdb_id").then(function (res) {
+        return res && res.json ? res.json() : null;
+      }).then(function (data) {
+        var list = kind === "movie" ? ((data && data.movie_results) || []) : ((data && data.tv_results) || []);
+        if (!list.length) list = ((data && data.tv_results) || []).concat((data && data.movie_results) || []);
+        return list[0] && list[0].id ? String(list[0].id) : "";
+      }).catch(function () { return ""; });
+    }
+    var self = this;
+    var args = arguments;
+    return cache[cacheKey].then(function (id) {
+      if (!id) return orig.apply(self, args);
+      return orig.call(self, base + "/" + kind + "/" + id + extra + query, init);
+    });
+  };
+})();
+
 /**
  * patron666Film - Built from src/patron666Film/
  * Generated: 2026-04-29T15:18:05.552Z

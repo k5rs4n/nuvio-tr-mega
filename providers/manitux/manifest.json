@@ -44,7 +44,7 @@
     {
       "id": "filmmakinesi",
       "name": "!FilmMakinesi",
-      "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.to&sz=128",
+      "logo": "https://www.google.com/s2/favicons?domain=filmmakinesi.co&sz=128",
       "version": "0.1.0",
       "filename": "providers/filmmakinesi.js",
       "supportedTypes": [

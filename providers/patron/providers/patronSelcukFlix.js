@@ -1,3 +1,40 @@
+/* Resolve IMDb tt ids before TMDB /movie or /tv requests. */
+(function () {
+  if (typeof globalThis === "undefined" || typeof globalThis.fetch !== "function" || globalThis.__nuvioResolveImdbFetch) return;
+  var orig = globalThis.fetch;
+  globalThis.__nuvioResolveImdbFetch = true;
+  var cache = {};
+  globalThis.fetch = function (input, init) {
+    if (typeof input !== "string") return orig.apply(this, arguments);
+    var match = input.match(/^(https:\/\/api\.themoviedb\.org\/3)\/(movie|tv|series)\/(tt\d+)(\/[^?]*)?(\?.*)?$/i);
+    if (!match) return orig.apply(this, arguments);
+    var base = match[1];
+    var kind = match[2].toLowerCase() === "movie" ? "movie" : "tv";
+    var imdb = match[3];
+    var extra = match[4] || "";
+    var query = match[5] || "";
+    var keyMatch = query.match(/[?&]api_key=([^&]+)/);
+    if (!keyMatch) return orig.apply(this, arguments);
+    var key = decodeURIComponent(keyMatch[1]);
+    var cacheKey = kind + ":" + imdb.toLowerCase() + ":" + key;
+    if (!cache[cacheKey]) {
+      cache[cacheKey] = orig(base + "/find/" + encodeURIComponent(imdb) + "?api_key=" + encodeURIComponent(key) + "&external_source=imdb_id").then(function (res) {
+        return res && res.json ? res.json() : null;
+      }).then(function (data) {
+        var list = kind === "movie" ? ((data && data.movie_results) || []) : ((data && data.tv_results) || []);
+        if (!list.length) list = ((data && data.tv_results) || []).concat((data && data.movie_results) || []);
+        return list[0] && list[0].id ? String(list[0].id) : "";
+      }).catch(function () { return ""; });
+    }
+    var self = this;
+    var args = arguments;
+    return cache[cacheKey].then(function (id) {
+      if (!id) return orig.apply(self, args);
+      return orig.call(self, base + "/" + kind + "/" + id + extra + query, init);
+    });
+  };
+})();
+
 /**
  * patronSelcukFlix - Built from src/patronSelcukFlix/
  * Generated: 2026-10-09T18:38:01.546Z
@@ -112,8 +149,6 @@ var import_crypto_js = __toESM(require("crypto-js"));
 var PROVIDER_NAME = "PatronSelcukFlix";
 var UA_BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 var UA_OKHTTP = "okhttp/4.9.2";
-var REMOTE_CONFIG_URL = "https://cdn.ezgegan.com/domains.json";
-var FALLBACK_CONFIG_URL = "https://domains.ezgegan.com/domains";
 var GITHUB_URL = "https://raw.githubusercontent.com/patr0nq/veriler/refs/heads/main/siteurl.txt";
 var GITHUB_KEY = "selcukflix";
 var KNOWN_DOMAINS = [
@@ -176,39 +211,9 @@ function getDynamicTmdbKeys() {
 }
 function resolveBaseUrl() {
   return __async(this, null, function* () {
-    var _a;
     const now = Date.now();
     if (_cachedDomain && now - _lastFetchTime < CACHE_TTL) {
       return _cachedDomain;
-    }
-    const configUrls = [REMOTE_CONFIG_URL, FALLBACK_CONFIG_URL];
-    for (const confUrl of configUrls) {
-      try {
-        const res = yield fetchWithTimeout(confUrl, {
-          headers: { "User-Agent": UA_BROWSER }
-        }, 4e3);
-        if (res.ok) {
-          const json = yield res.json();
-          const data = (_a = json == null ? void 0 : json.data) != null ? _a : json;
-          const domains = (data == null ? void 0 : data.domains) || data;
-          if (domains && typeof domains === "object") {
-            const resolved = domains.enel || domains.selcukflix || domains["patron-selcukflix"];
-            if (resolved && typeof resolved === "string" && resolved.startsWith("http")) {
-              let clean = resolved.trim();
-              if (clean.endsWith("/"))
-                clean = clean.slice(0, -1);
-              _cachedDomain = clean;
-              _lastFetchTime = now;
-              if (Array.isArray(data.tmdb_keys || data.tmdbKeys)) {
-                _cachedTmdbKeys = data.tmdb_keys || data.tmdbKeys;
-              }
-              console.log(`[${PROVIDER_NAME}] Aktif domain (CDN): ${_cachedDomain}`);
-              return _cachedDomain;
-            }
-          }
-        }
-      } catch (_) {
-      }
     }
     try {
       const res = yield fetchWithTimeout(GITHUB_URL, {
@@ -311,18 +316,38 @@ function getTmdbTitle(tmdbId, mediaType) {
       return null;
     let cleanId = String(tmdbId).trim().replace(/^tmdb:/i, "");
     const type = mediaType === "tv" || mediaType === "series" ? "tv" : "movie";
+    const keys = getAllTmdbKeys();
+    if (/^tt\d+$/i.test(cleanId)) {
+      for (const key of keys) {
+        try {
+          const findUrl = `https://api.themoviedb.org/3/find/${encodeURIComponent(cleanId)}?api_key=${key}&external_source=imdb_id`;
+          const findRes = yield fetchWithTimeout(findUrl, { headers: { "Accept": "application/json" } }, 4e3);
+          if (!findRes.ok) {
+            if (findRes.status === 429) continue;
+            break;
+          }
+          const found = yield findRes.json();
+          const list = type === "tv" ? found.tv_results || [] : found.movie_results || [];
+          const hit = list[0] || [...found.tv_results || [], ...found.movie_results || []][0];
+          if (hit && hit.id) {
+            cleanId = String(hit.id);
+            break;
+          }
+        } catch (_) {
+        }
+      }
+    }
     const cacheKey = `${type}:${cleanId}`;
     if (tmdbTitlesCache.has(cacheKey)) {
       return tmdbTitlesCache.get(cacheKey);
     }
-    const keys = getAllTmdbKeys();
     for (const key of keys) {
       try {
         const url = `https://api.themoviedb.org/3/${type}/${cleanId}?api_key=${key}&language=tr-TR`;
         const res = yield fetchWithTimeout(url, { headers: { "Accept": "application/json" } }, 4e3);
         if (res.ok) {
           const data = yield res.json();
-          const title = data.title || data.name || data.original_title || data.original_name;
+          const title = data.original_title || data.original_name || data.title || data.name;
           if (title) {
             tmdbTitlesCache.set(cacheKey, title);
             return title;
@@ -1381,8 +1406,19 @@ function searchContent(_0, _1, _2) {
       } catch (_) {
       }
     }
+    try {
+      const title = yield getTmdbTitle(tmdbId, isTv ? "tv" : "movie");
+      const slug = slugifyTitle(title);
+      if (slug) {
+        return { slug, title, baseUrl };
+      }
+    } catch (_) {
+    }
     return null;
   });
+}
+function slugifyTitle(title) {
+  return String(title || "").replace(/[çÇ]/g, "c").replace(/[ğĞ]/g, "g").replace(/[ıİ]/g, "i").replace(/[öÖ]/g, "o").replace(/[şŞ]/g, "s").replace(/[üÜ]/g, "u").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 function extractSourcesFromSecureData(dataObj, providerName) {
   var _a, _b, _c, _d, _e, _f;
