@@ -2,7 +2,36 @@
  * patronFilmMakinesi - Built from src/patronFilmMakinesi/
  * Generated: 2026-10-09T18:01:37.227Z
  */
-var __defProp = Object.defineProperty;
+
+/*NUVIO_TIMER_SHIM*/
+(function(){
+  var g = typeof globalThis !== 'undefined' ? globalThis : (typeof global !== 'undefined' ? global : this);
+  if (!g || typeof g.setTimeout === 'function') return;
+  var q = {}, nextId = 1, ticks = 0, pumping = false, HOPS = 128;
+  function keys(o){ var a = []; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) a.push(k); return a; }
+  function run(){
+    var ids = keys(q);
+    if (!ids.length) { pumping = false; return; }
+    ticks++;
+    for (var i = 0; i < ids.length; i++) {
+      var t = q[ids[i]];
+      if (t && t.at <= ticks) {
+        delete q[ids[i]];
+        try { t.fn.apply(null, t.args); }
+        catch (e) { try { console.error('timer error:', e && e.message ? e.message : e); } catch (_) {} }
+      }
+    }
+    if (keys(q).length) Promise.resolve().then(run);
+    else pumping = false;
+  }
+  g.setTimeout = function(fn, ms){
+    var id = nextId++;
+    q[id] = { fn: typeof fn === 'function' ? fn : function(){}, args: Array.prototype.slice.call(arguments, 2), at: ticks + HOPS };
+    if (!pumping) { pumping = true; Promise.resolve().then(run); }
+    return id;
+  };
+  g.clearTimeout = function(id){ delete q[id]; };
+})();var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __hasOwnProp = Object.prototype.hasOwnProperty;

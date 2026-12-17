@@ -26,7 +26,36 @@
 // Buffer/atob yok: saf JS b64/hex/utf8 cozuculer kullanilir (FilmIzyon eklentisiyle ayni).
 // ==========================================================================================
 
-var BASE_URL = 'https://hdfilmdelisi1.com';
+
+/*NUVIO_TIMER_SHIM*/
+(function(){
+  var g = typeof globalThis !== 'undefined' ? globalThis : (typeof global !== 'undefined' ? global : this);
+  if (!g || typeof g.setTimeout === 'function') return;
+  var q = {}, nextId = 1, ticks = 0, pumping = false, HOPS = 128;
+  function keys(o){ var a = []; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) a.push(k); return a; }
+  function run(){
+    var ids = keys(q);
+    if (!ids.length) { pumping = false; return; }
+    ticks++;
+    for (var i = 0; i < ids.length; i++) {
+      var t = q[ids[i]];
+      if (t && t.at <= ticks) {
+        delete q[ids[i]];
+        try { t.fn.apply(null, t.args); }
+        catch (e) { try { console.error('timer error:', e && e.message ? e.message : e); } catch (_) {} }
+      }
+    }
+    if (keys(q).length) Promise.resolve().then(run);
+    else pumping = false;
+  }
+  g.setTimeout = function(fn, ms){
+    var id = nextId++;
+    q[id] = { fn: typeof fn === 'function' ? fn : function(){}, args: Array.prototype.slice.call(arguments, 2), at: ticks + HOPS };
+    if (!pumping) { pumping = true; Promise.resolve().then(run); }
+    return id;
+  };
+  g.clearTimeout = function(id){ delete q[id]; };
+})();var BASE_URL = 'https://hdfilmdelisi1.com';
 var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 var TMDB_API_KEY = '439c478a771f35c05022f9feabcca01c';
 var TMDB_BASE_URL = 'https://api.themoviedb.org/3';

@@ -3,7 +3,7 @@
     "name":  "NuvioTR Mega Plugin",
     "description":  "nuviotr.github.io Nuvio pluginlerinin tek pakette birleştirilmiş hali (10 kaynak, topluluk scraperları).",
     "logo":  "https://nuviotr.github.io/images/nuviotr.svg",
-    "version":  "0.1.0",
+    "version":  "0.1.1",
     "author":  "NuvioTR Mega (kaynak: ilgili plugin yazarları)",
     "scrapers":  [
                      {
