@@ -1,0 +1,240 @@
+{
+  "checkedAt": "2026-11-26T19:26:59.628Z",
+  "version": "2.0.6",
+  "origin": "https://burhanb3.github.io/nuvio-tr-hd",
+  "authenticated": false,
+  "assetRequestsAuthenticated": false,
+  "ciMetadataAuthenticated": false,
+  "repository": "https://github.com/burhanb3/nuvio-tr-hd",
+  "sourceCommit": "6ec9cb5e02042b44e202af78161e8183250f0a37",
+  "branch": "codex/publish-nuvio-tr-hd",
+  "actions": {
+    "tests": "https://github.com/burhanb3/nuvio-tr-hd/actions/runs/45883477156",
+    "testsConclusion": "success",
+    "jobs": [
+      {
+        "name": "verify (windows-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "requiredStepsPassed": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v7.0.1",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v7.1.0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run npm ci --ignore-scripts",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run npm run check",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Üretilmiş sağlayıcı güncel mi",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@v7.0.2",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/setup-node@v7.1.0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v7.0.1",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "verify (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success",
+        "requiredStepsPassed": true,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v7.0.1",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-node@v7.1.0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run npm ci --ignore-scripts",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run npm run check",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Üretilmiş sağlayıcı güncel mi",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@v7.0.2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-node@v7.1.0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v7.0.1",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "pages": "https://github.com/burhanb3/nuvio-tr-hd/actions/runs/45883477139",
+    "pagesConclusion": "success"
+  },
+  "checks": [
+    {
+      "path": "/manifest.json",
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "bytes": 4738,
+      "sha256": "8852e2107b643b88a6518f2ea25d01e0bc1f6fcf42a5e4ace5f0308fbfb1f60f",
+      "matchesLocal": true
+    },
+    {
+      "path": "/providers/nuvio-tr-hd.js?v=2.0.6",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 170851,
+      "sha256": "04bb737a89281f96345f3b7101f8dce963aca3cffac1f5778b3fe8ed16d03ef0",
+      "matchesLocal": true
+    },
+    {
+      "path": "/providers/nuvio-tr-hd-anime.js?v=2.0.6",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 105497,
+      "sha256": "1f7f7a3aaad979775dba45ae7adca103992a625204eca8150d2e5a7a7cfb398a",
+      "matchesLocal": true
+    },
+    {
+      "path": "/providers/nuvio-tr-hd-extra-anime.js?v=2.0.6",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 112426,
+      "sha256": "9324a2bedafd5851f950c092fb2e9f302f64d7fcd171df6ae145cb769e033c11",
+      "matchesLocal": true
+    },
+    {
+      "path": "/providers/nuvio-tr-hd-fast-online.js?v=2.0.6",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 129196,
+      "sha256": "e3aab94e85ff8f6156ba30bfbebaa56d70fbcecd3b563fb36681ea06cdf43288",
+      "matchesLocal": true
+    },
+    {
+      "path": "/providers/nuvio-tr-hd-goojara.js?v=2.0.6",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 108671,
+      "sha256": "51cf70dc50235e980cb68731ad4f73e0bf78bc6db463fa54a4b271d689d702f5",
+      "matchesLocal": true
+    },
+    {
+      "path": "/providers/nuvio-tr-hd-hdrezka.js?v=2.0.6",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 109485,
+      "sha256": "794d73f04e195c42b3f82a9bd88e4a1aa303175460f5f2b707bca8898fd37d91",
+      "matchesLocal": true
+    },
+    {
+      "path": "/providers/nuvio-tr-hd-cizgimax.js?v=2.0.6",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 110314,
+      "sha256": "d8e7028e4d8551f59b2331b738cf71ed0699a3b33dedefa2cbaedac6dd6ec465",
+      "matchesLocal": true
+    },
+    {
+      "path": "/providers/nuvio-tr-hd-online.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8",
+      "bytes": 137857,
+      "sha256": "385de8f2ae1bec518c2dc2eb2594f13079698f267c6283aac0a76aa389705892",
+      "matchesLocal": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "bytes": 6731,
+      "sha256": "4a97ae593578074c7efc1a3ccbd6ad120848a742fffd272563e2e0da32638d2e",
+      "matchesLocal": true
+    }
+  ],
+  "tests": {
+    "local": 401,
+    "compiledQuickJs": true
+  },
+  "upstreamEvidence": "compatibility/upstream-189-check.json",
+  "upstreamReview": "compatibility/upstream-189-review.json",
+  "abiChanged": false,
+  "desktopEvidence": "compatibility/desktop-190-check.json",
+  "manifestIds": [
+    "nuvio-tr-hd",
+    "nuvio-tr-hd-anime",
+    "nuvio-tr-hd-extra-anime",
+    "nuvio-tr-hd-fast-online",
+    "nuvio-tr-hd-goojara",
+    "nuvio-tr-hd-hdrezka",
+    "nuvio-tr-hd-cizgimax"
+  ],
+  "phoneDeviceTest": "not-run",
+  "fullPlayback": "not-run",
+  "fullDownload": "not-run",
+  "offline": "not-run",
+  "subtitleAudioSync": "not-run",
+  "font": "not-run"
+}

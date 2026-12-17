@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-17T13:07:18.779Z",
+  "sourceSha256": {
+    "channels": "d833b53f0f0d1985b684de838bd100698481ca744f59be12f064aa101962ff8e",
+    "sourceSpecs": null,
+    "sportsProvider": null,
+    "wioSourceAggregator": "67f3410a1080e4c5180f603f3fb3383a7c9ab9b8da30bd03a77329c5f1119220",
+    "aslanSources": null,
+    "aslanBootstrap": null,
+    "aslanData": null
+  },
+  "channelCount": 38,
+  "sharedSourceCount": 4,
+  "baseSourceCount": 15,
+  "aslanSourceCount": 27,
+  "totalSourceCount": 42,
+  "sourceCoverage": "42/42",
+  "baseCoverageVerified": true,
+  "aslanCoverageVerified": false,
+  "sourceSpecOrigin": "committed-upstream-snapshot",
+  "upstreamCoverageVerified": false,
+  "streamResolverStatus": "full-resolver-ready"
+}

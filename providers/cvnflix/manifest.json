@@ -1,0 +1,570 @@
+{
+  "name": "CVNFLIX Türkçe",
+  "version": "1.0.17",
+  "description": "Türkçe film, dizi, anime ve Asya içerik kaynakları",
+  "author": "onrcvndev",
+  "scrapers": [
+    {
+      "id": "dizipal",
+      "name": "Dizipal",
+      "description": "Yerli ve yabancı dizi ve filmler",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/dizipal.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "dizipal-alternatif",
+      "name": "Dizipal Alternatif",
+      "description": "Dizipal ikinci adresi, dizi ve filmler",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/dizipal-alternatif.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "dizipalhub",
+      "name": "DiziPalHub",
+      "description": "DiziPal Orjinal yabancı dizi arşivi",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/dizipalhub.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "hdfilmcehennemi",
+      "name": "HDFilmCehennemi",
+      "description": "Film ve dizi arşivi",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hdfilmcehennemi.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "filmmakinesi",
+      "name": "FilmMakinesi",
+      "description": "Film ve dizi arşivi",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/filmmakinesi.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "dizilla",
+      "name": "Dizilla",
+      "description": "Yabancı diziler ve sezonluk seriler",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/dizilla.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "webteizle",
+      "name": "WebteIzle",
+      "description": "Türkçe altyazılı ve dublajlı filmler",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/webteizle.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "dizibox",
+      "name": "DiziBox",
+      "description": "Yabancı dizi arşivi",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/dizibox.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "dizisol",
+      "name": "Dizisol",
+      "description": "Film ve dizi arşivi",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/dizisol.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "ddizi",
+      "name": "DDizi",
+      "description": "Geniş arşivli dizi, film ve anime",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ddizi.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "diziyou",
+      "name": "DiziYou",
+      "description": "Türkçe dublaj ve altyazılı yabancı diziler",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/diziyou.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "dizibol",
+      "name": "DiziBol",
+      "description": "Yabancı dizi arşivi",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/dizibol.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "dizigom",
+      "name": "Dizigom",
+      "description": "Yabancı ve Asya dizileri",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/dizigom.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "dizipod",
+      "name": "Dizipod",
+      "description": "Yabancı ve Asya dizileri ile filmler",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/dizipod.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "trdiziizle",
+      "name": "TrDiziİzle",
+      "description": "Yerli diziler ve Türkçe yayınlar",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/trdiziizle.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "dizikorea",
+      "name": "DiziKorea",
+      "description": "Türkçe altyazılı Kore dizi ve filmleri",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/dizikorea.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "diziasia",
+      "name": "DiziAsia",
+      "description": "Asya, Çin ve Tayland dizileri",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/diziasia.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "asyawatch",
+      "name": "AsyaWatch",
+      "description": "Türkçe altyazılı ve dublajlı Asya içerikleri",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/asyawatch.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "webdramaturkey",
+      "name": "WebDramaTurkey",
+      "description": "Çin ve Kore dizi ve filmleri, donghua",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/webdramaturkey.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "asyaanimeleri",
+      "name": "AsyaAnimeleri",
+      "description": "Türkçe altyazılı Çin ve Asya animeleri",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/asyaanimeleri.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "animexe",
+      "name": "Animexe",
+      "description": "Türkçe altyazılı Japon animeleri",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/animexe.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "anizm",
+      "name": "Anizm",
+      "description": "Türkçe altyazılı anime arşivi",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/anizm.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "hdfilmizlebest",
+      "name": "HDFilmizleBest",
+      "description": "Türkçe dublaj ve altyazılı filmler",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/hdfilmizlebest.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "powersinema",
+      "name": "PowerSinema",
+      "description": "IMDb kimlikli Türkçe film listesi",
+      "version": "1.0.17",
+      "author": "onrcvndev",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/powersinema.js",
+      "enabled": true,
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "disabledPlatforms": [],
+      "supportsExternalPlayer": true
+    }
+  ]
+}

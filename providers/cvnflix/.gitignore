@@ -1,0 +1,19 @@
+node_modules/
+.DS_Store
+npm-debug.log*
+
+# Agent ve mimari dosyaları
+AGENTS.md
+CLAUDE.md
+ARCHITECTURE.md
+.claude/
+.pi/
+.serena/
+
+# Kaynak kod depoda tutulmaz; yalnız derlenmiş eklentiler yayımlanır.
+src/
+providers.config.js
+build.js
+server.js
+tools/
+test/

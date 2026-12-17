@@ -1,0 +1,29 @@
+{
+  "name": "nuvio-tr-hd",
+  "version": "2.0.6",
+  "private": true,
+  "description": "Nuvio için film, dizi ve anime kaynakları; online yayın, MP4/MKV indirme ve TR/EN altyazı.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:host": "node scripts/build-host.mjs",
+    "test": "node --test tests/*.test.cjs tests/*.test.mjs",
+    "check": "npm run build && npm test",
+    "verify:upstream": "node scripts/verify-upstream.mjs",
+    "verify:ios-font": "node scripts/inspect-ios-font.mjs",
+    "test:live": "node scripts/test-live.mjs",
+    "test:live:pipeline": "node scripts/test-pipeline-live.mjs",
+    "test:live:bridge": "node scripts/test-bridge-live.mjs",
+    "research:sources": "node scripts/research-source-inventory.mjs",
+    "serve:example": "node scripts/example-server.mjs",
+    "test:coverage": "node scripts/test-coverage-live.mjs",
+    "test:archive:content": "node scripts/verify-archive-content.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "quickjs-emscripten": "0.32.0"
+  }
+}

@@ -1,0 +1,747 @@
+{
+  "schema": 1,
+  "metadataMode": "fixed canonical reference; does not test phone TMDB API credentials",
+  "acceptance": {
+    "movieSmallFileBytes": 3221225472,
+    "episodeSmallFileBytes": 1073741824,
+    "minimumDistinctDownloadQualities": 2,
+    "requireTurkishSubtitle": true,
+    "physicalPlaybackAndOfflineTest": "not-run"
+  },
+  "titles": [
+    {
+      "key": "the-vikings",
+      "tmdb": {
+        "id": 42661,
+        "title": "The Vikings",
+        "original_title": "The Vikings",
+        "release_date": "1958-06-11",
+        "imdb_id": "tt0052365",
+        "runtime": 115,
+        "original_language": "en"
+      },
+      "translations": [
+        {
+          "language": "tr",
+          "title": "Vikingler"
+        }
+      ],
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/42661?language=en-US",
+        "https://www.themoviedb.org/movie/42661?language=tr-TR",
+        "https://www.imdb.com/title/tt0052365/"
+      ],
+      "referenceMetadataNote": "Title, release year, runtime and official Turkish title checked on public same-ID TMDB pages. IMDb reference verified separately on its primary page. Fixed reference is not phone API credential verification."
+    },
+    {
+      "key": "death-hunt",
+      "tmdb": {
+        "id": 26444,
+        "title": "Death Hunt",
+        "original_title": "Death Hunt",
+        "release_date": "1981-04-15",
+        "imdb_id": "tt0082247",
+        "runtime": 97,
+        "original_language": "en"
+      },
+      "translations": [
+        {
+          "language": "tr",
+          "title": "Ölüm Avı"
+        }
+      ],
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/26444?language=en-US",
+        "https://www.themoviedb.org/movie/26444?language=tr-TR",
+        "https://www.imdb.com/title/tt0082247/"
+      ],
+      "referenceMetadataNote": "Title, release year, runtime and official Turkish title checked on public same-ID TMDB pages. IMDb reference verified separately on its primary page. Fixed reference is not phone API credential verification."
+    },
+    {
+      "key": "stuart-little",
+      "tmdb": {
+        "id": 10137,
+        "title": "Stuart Little",
+        "original_title": "Stuart Little",
+        "release_date": "1999-12-17",
+        "imdb_id": "tt0164912",
+        "runtime": 84,
+        "original_language": "en"
+      },
+      "translations": [
+        {
+          "language": "tr",
+          "title": "Küçük Kardeşim"
+        }
+      ],
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/10137?language=en-US",
+        "https://www.themoviedb.org/movie/10137?language=tr-TR",
+        "https://www.imdb.com/title/tt0164912/"
+      ],
+      "referenceMetadataNote": "Title, release year, runtime and official Turkish title checked on public same-ID TMDB pages. IMDb reference verified separately on its primary page. Fixed reference is not phone API credential verification."
+    },
+    {
+      "key": "stranger-things-s5e2",
+      "season": 5,
+      "episode": 2,
+      "tmdb": {
+        "id": 66732,
+        "name": "Stranger Things",
+        "original_name": "Stranger Things",
+        "first_air_date": "2016-07-15",
+        "original_language": "en",
+        "external_ids": {
+          "imdb_id": "tt4574334"
+        },
+        "poster_path": "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+        "episode_run_time": [
+          48
+        ]
+      },
+      "seasonReference": {
+        "season_number": 5,
+        "air_date": "2025-11-26",
+        "episodes": [
+          {
+            "show_id": 66732,
+            "season_number": 5,
+            "episode_number": 2,
+            "runtime": 58
+          }
+        ]
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/tv/66732/season/5?language=en-US"
+      ],
+      "referenceMetadataNote": "Season premiere and episode runtime independently checked on public same-series TMDB season page. Season API uses fixed schema-shaped reference; not a live credential test."
+    },
+    {
+      "key": "stranger-things-s5e1",
+      "season": 5,
+      "episode": 1,
+      "tmdb": {
+        "id": 66732,
+        "name": "Stranger Things",
+        "original_name": "Stranger Things",
+        "first_air_date": "2016-07-15",
+        "original_language": "en",
+        "external_ids": {
+          "imdb_id": "tt4574334"
+        },
+        "poster_path": "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+        "episode_run_time": [
+          48
+        ]
+      },
+      "seasonReference": {
+        "season_number": 5,
+        "air_date": "2025-11-26",
+        "episodes": [
+          {
+            "show_id": 66732,
+            "season_number": 5,
+            "episode_number": 1,
+            "runtime": 72
+          }
+        ]
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/tv/66732/season/5?language=en-US"
+      ],
+      "referenceMetadataNote": "Season premiere and episode runtime independently checked on public same-series TMDB season page. Season API uses fixed schema-shaped reference; not a live credential test."
+    },
+    {
+      "key": "stranger-things-s3e2",
+      "season": 3,
+      "episode": 2,
+      "tmdb": {
+        "id": 66732,
+        "name": "Stranger Things",
+        "original_name": "Stranger Things",
+        "first_air_date": "2016-07-15",
+        "original_language": "en",
+        "external_ids": {
+          "imdb_id": "tt4574334"
+        },
+        "poster_path": "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+        "episode_run_time": [
+          48
+        ]
+      },
+      "seasonReference": {
+        "season_number": 3,
+        "air_date": "2019-07-04",
+        "episodes": [
+          {
+            "show_id": 66732,
+            "season_number": 3,
+            "episode_number": 2,
+            "runtime": 51
+          }
+        ]
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/tv/66732/season/3?language=en-US"
+      ],
+      "referenceMetadataNote": "Season premiere and episode runtime independently checked on public same-series TMDB season page. Season API uses fixed schema-shaped reference; not a live credential test."
+    },
+    {
+      "key": "stranger-things-s3e1",
+      "season": 3,
+      "episode": 1,
+      "tmdb": {
+        "id": 66732,
+        "name": "Stranger Things",
+        "original_name": "Stranger Things",
+        "first_air_date": "2016-07-15",
+        "original_language": "en",
+        "external_ids": {
+          "imdb_id": "tt4574334"
+        },
+        "poster_path": "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+        "episode_run_time": [
+          48
+        ]
+      },
+      "seasonReference": {
+        "season_number": 3,
+        "air_date": "2019-07-04",
+        "episodes": [
+          {
+            "show_id": 66732,
+            "season_number": 3,
+            "episode_number": 1,
+            "runtime": 51
+          }
+        ]
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/tv/66732/season/3?language=en-US"
+      ],
+      "referenceMetadataNote": "Season premiere and episode runtime independently checked on public same-series TMDB season page. Season API uses fixed schema-shaped reference; not a live credential test."
+    },
+    {
+      "key": "stranger-things-s1e2",
+      "season": 1,
+      "episode": 2,
+      "tmdb": {
+        "id": 66732,
+        "name": "Stranger Things",
+        "original_name": "Stranger Things",
+        "first_air_date": "2016-07-15",
+        "original_language": "en",
+        "external_ids": {
+          "imdb_id": "tt4574334"
+        },
+        "poster_path": "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+        "episode_run_time": [
+          55
+        ]
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/tv/66732?language=en-US",
+        "https://www.themoviedb.org/tv/66732/season/1?language=en-US"
+      ],
+      "referenceMetadataNote": "Canonical TMDB series title/year/poster and episode runtime48/55min checked on public pages. Source poster is not substituted for canonical poster. Fixed metadata does not test phone API credentials."
+    },
+    {
+      "key": "stranger-things-s1e1",
+      "season": 1,
+      "episode": 1,
+      "tmdb": {
+        "id": 66732,
+        "name": "Stranger Things",
+        "original_name": "Stranger Things",
+        "first_air_date": "2016-07-15",
+        "original_language": "en",
+        "external_ids": {
+          "imdb_id": "tt4574334"
+        },
+        "poster_path": "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+        "episode_run_time": [
+          48
+        ]
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/tv/66732?language=en-US",
+        "https://www.themoviedb.org/tv/66732/season/1?language=en-US"
+      ],
+      "referenceMetadataNote": "Canonical TMDB series title/year/poster and episode runtime48/55min checked on public pages. Source poster is not substituted for canonical poster. Fixed metadata does not test phone API credentials."
+    },
+    {
+      "key": "fury",
+      "tmdb": {
+        "id": 228150,
+        "title": "Fury",
+        "original_title": "Fury",
+        "release_date": "2014-10-15",
+        "imdb_id": "tt2713180",
+        "runtime": 135,
+        "original_language": "en"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/228150?language=en-US",
+        "https://www.imdb.com/title/tt2713180/"
+      ],
+      "referenceMetadataNote": "Canonical public TMDB title/year/runtime135min; IMDb page binds tt2713180 and lists134min. Actual feature must pass runtime tolerance. Not phone API credential verification."
+    },
+    {
+      "key": "totoro",
+      "tmdb": {
+        "id": 8392,
+        "title": "My Neighbor Totoro",
+        "original_title": "となりのトトロ",
+        "release_date": "1988-04-16",
+        "imdb_id": "tt0096283",
+        "runtime": 86,
+        "original_language": "ja",
+        "genres": [
+          {
+            "id": 16
+          }
+        ]
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/8392?language=en-US"
+      ],
+      "referenceMetadataNote": "Canonical Japanese original and English display title/year/runtime checked on public TMDB page; fixed fixture does not test phone API credentials."
+    },
+    {
+      "key": "spirited-away",
+      "tmdb": {
+        "id": 129,
+        "title": "Spirited Away",
+        "original_title": "千と千尋の神隠し",
+        "release_date": "2001-07-20",
+        "imdb_id": "tt0245429",
+        "runtime": 125,
+        "original_language": "ja",
+        "genres": [
+          {
+            "id": 16
+          }
+        ]
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/129?language=en-US"
+      ],
+      "referenceMetadataNote": "Canonical Japanese original and English display title/year/runtime checked on public TMDB page; fixed fixture does not test phone API credentials."
+    },
+    {
+      "key": "fleabag-s1e2",
+      "season": 1,
+      "episode": 2,
+      "tmdb": {
+        "id": 67070,
+        "original_name": "Fleabag",
+        "first_air_date": "2016-07-21",
+        "external_ids": {
+          "imdb_id": "tt5687612"
+        },
+        "episode_run_time": [
+          26
+        ],
+        "poster_path": "/27vEYsRKa3eAniwmoccOoluEXQ1.jpg"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/tv/67070"
+      ],
+      "referenceMetadataNote": "Fixed canonical validation reference; public TMDB title/year checked, phone metadata API credentials not tested."
+    },
+    {
+      "key": "severance-s1e1",
+      "season": 1,
+      "episode": 1,
+      "tmdb": {
+        "id": 95396,
+        "original_name": "Severance",
+        "first_air_date": "2022-02-17",
+        "external_ids": {
+          "imdb_id": "tt11280740"
+        },
+        "episode_run_time": [
+          57
+        ],
+        "original_language": "en",
+        "poster_path": "/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/tv/95396"
+      ],
+      "referenceMetadataNote": "Fixed canonical validation reference; public TMDB title/year checked, phone metadata API credentials not tested."
+    },
+    {
+      "key": "john-wick",
+      "tmdb": {
+        "id": 245891,
+        "original_title": "John Wick",
+        "release_date": "2014-10-16",
+        "imdb_id": "tt2911666",
+        "runtime": 101,
+        "original_language": "en"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/245891"
+      ],
+      "referenceMetadataNote": "Fixed canonical validation reference; public TMDB title/year checked, phone metadata API credentials not tested."
+    },
+    {
+      "key": "dark-knight",
+      "tmdb": {
+        "id": 155,
+        "original_title": "The Dark Knight",
+        "release_date": "2008-07-16",
+        "imdb_id": "tt0468569",
+        "runtime": 152,
+        "original_language": "en"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/155",
+        "https://www.themoviedb.org/movie/155/titles?language=en-US"
+      ],
+      "referenceMetadataNote": "Fixed canonical validation reference; public TMDB title/year checked, phone metadata API credentials not tested. US alternative title Batman: The Dark Knight independently checked on same-ID public TMDB titles page.",
+      "alternativeTitles": [
+        {
+          "iso_3166_1": "US",
+          "title": "Batman: The Dark Knight"
+        }
+      ]
+    },
+    {
+      "key": "avatar",
+      "tmdb": {
+        "id": 19995,
+        "original_title": "Avatar",
+        "release_date": "2009-12-16",
+        "imdb_id": "tt0499549",
+        "runtime": 162,
+        "original_language": "en"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/19995"
+      ],
+      "referenceMetadataNote": "Fixed canonical validation reference; public TMDB title/year checked, phone metadata API credentials not tested."
+    },
+    {
+      "key": "oppenheimer",
+      "tmdb": {
+        "id": 872585,
+        "original_title": "Oppenheimer",
+        "release_date": "2023-07-19",
+        "imdb_id": "tt15398776",
+        "runtime": 181,
+        "original_language": "en"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/872585"
+      ],
+      "referenceMetadataNote": "Fixed canonical validation reference; public TMDB title/year checked, phone metadata API credentials not tested."
+    },
+    {
+      "key": "crow-1994",
+      "tmdb": {
+        "id": 9495,
+        "original_title": "The Crow",
+        "release_date": "1994-05-11",
+        "imdb_id": "tt0109506",
+        "runtime": 102,
+        "original_language": "en"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/9495-the-crow"
+      ]
+    },
+    {
+      "key": "eye-2008",
+      "tmdb": {
+        "id": 9030,
+        "original_title": "The Eye",
+        "release_date": "2008-04-24",
+        "imdb_id": "tt0406759",
+        "runtime": 98,
+        "original_language": "en"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/9030-the-eye"
+      ],
+      "referenceMetadataNote": "Public TMDB page displayed date; source matching uses the year, not this fixture's day."
+    },
+    {
+      "key": "hotel-rwanda",
+      "tmdb": {
+        "id": 205,
+        "original_title": "Hotel Rwanda",
+        "release_date": "2004-12-22",
+        "imdb_id": "tt0395169",
+        "runtime": 121,
+        "original_language": "en"
+      },
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/205-hotel-rwanda"
+      ]
+    },
+    {
+      "key": "bridge-remagen",
+      "tmdb": {
+        "id": 15873,
+        "original_title": "The Bridge at Remagen",
+        "release_date": "1969-06-26",
+        "imdb_id": "tt0064110",
+        "runtime": 117,
+        "original_language": "en"
+      },
+      "translations": [
+        {
+          "language": "tr",
+          "title": "Remagen Köprüsü"
+        }
+      ],
+      "referenceSources": [
+        "https://www.themoviedb.org/movie/15873-the-bridge-at-remagen",
+        "https://www.themoviedb.org/movie/15873-the-bridge-at-remagen/translations"
+      ]
+    },
+    {
+      "key": "no-way-home",
+      "tmdb": {
+        "id": 634649,
+        "original_title": "Spider-Man: No Way Home",
+        "release_date": "2021-12-15",
+        "imdb_id": "tt10872600",
+        "runtime": 148
+      }
+    },
+    {
+      "key": "spider-verse",
+      "tmdb": {
+        "id": 324857,
+        "original_title": "Spider-Man: Into the Spider-Verse",
+        "release_date": "2018-12-06",
+        "imdb_id": "tt4633694",
+        "runtime": 117
+      }
+    },
+    {
+      "key": "dune",
+      "alternativeTitles": [
+        {
+          "iso_3166_1": "US",
+          "title": "Dune: Part One"
+        }
+      ],
+      "tmdb": {
+        "id": 438631,
+        "original_title": "Dune",
+        "release_date": "2021-09-15",
+        "imdb_id": "tt1160419",
+        "runtime": 155
+      }
+    },
+    {
+      "key": "matrix",
+      "tmdb": {
+        "id": 603,
+        "original_title": "The Matrix",
+        "release_date": "1999-03-31",
+        "imdb_id": "tt0133093",
+        "runtime": 136
+      },
+      "translations": [
+        {
+          "language": "tr",
+          "title": "Matrix"
+        }
+      ]
+    },
+    {
+      "key": "inception",
+      "tmdb": {
+        "id": 27205,
+        "original_title": "Inception",
+        "release_date": "2010-07-15",
+        "imdb_id": "tt1375666",
+        "runtime": 148
+      },
+      "translations": [
+        {
+          "language": "tr",
+          "title": "Başlangıç"
+        }
+      ]
+    },
+    {
+      "key": "interstellar",
+      "tmdb": {
+        "id": 157336,
+        "original_title": "Interstellar",
+        "release_date": "2014-11-05",
+        "imdb_id": "tt0816692",
+        "runtime": 169
+      }
+    },
+    {
+      "key": "obsession",
+      "tmdb": {
+        "id": 1339713,
+        "original_title": "Obsession",
+        "release_date": "2026-05-13",
+        "imdb_id": "tt37287335",
+        "runtime": 109,
+        "release_dates": {
+          "results": [
+            {
+              "iso_3166_1": "CA",
+              "release_dates": [
+                {
+                  "type": 1,
+                  "release_date": "2025-09-06T00:00:00.000Z"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "fleabag-s1e1",
+      "season": 1,
+      "episode": 1,
+      "tmdb": {
+        "id": 67070,
+        "original_name": "Fleabag",
+        "first_air_date": "2016-07-21",
+        "external_ids": {
+          "imdb_id": "tt5687612"
+        },
+        "episode_run_time": [
+          26
+        ],
+        "poster_path": "/27vEYsRKa3eAniwmoccOoluEXQ1.jpg"
+      }
+    },
+    {
+      "key": "fleabag-s2e1",
+      "season": 2,
+      "episode": 1,
+      "tmdb": {
+        "id": 67070,
+        "original_name": "Fleabag",
+        "first_air_date": "2016-07-21",
+        "external_ids": {
+          "imdb_id": "tt5687612"
+        },
+        "episode_run_time": [
+          26
+        ],
+        "poster_path": "/27vEYsRKa3eAniwmoccOoluEXQ1.jpg"
+      }
+    },
+    {
+      "key": "shameless-s1e1",
+      "season": 1,
+      "episode": 1,
+      "tmdb": {
+        "id": 34307,
+        "original_name": "Shameless",
+        "first_air_date": "2011-01-09",
+        "external_ids": {
+          "imdb_id": "tt1586680"
+        },
+        "episode_run_time": [
+          57
+        ]
+      }
+    },
+    {
+      "key": "got-s1e1",
+      "season": 1,
+      "episode": 1,
+      "tmdb": {
+        "id": 1399,
+        "original_name": "Game of Thrones",
+        "first_air_date": "2011-04-17",
+        "external_ids": {
+          "imdb_id": "tt0944947"
+        },
+        "episode_run_time": [
+          60
+        ],
+        "poster_path": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg"
+      }
+    },
+    {
+      "key": "breaking-bad-s1e1",
+      "season": 1,
+      "episode": 1,
+      "tmdb": {
+        "id": 1396,
+        "original_name": "Breaking Bad",
+        "first_air_date": "2008-01-20",
+        "external_ids": {
+          "imdb_id": "tt0903747"
+        },
+        "episode_run_time": [
+          58
+        ]
+      }
+    },
+    {
+      "key": "death-note-s1e1",
+      "season": 1,
+      "episode": 1,
+      "tmdb": {
+        "id": 13916,
+        "name": "Death Note",
+        "original_name": "DEATH NOTE",
+        "first_air_date": "2006-10-04",
+        "external_ids": {
+          "imdb_id": "tt0877057"
+        },
+        "episode_run_time": [
+          23
+        ],
+        "original_language": "ja",
+        "genres": [
+          {
+            "id": 16
+          }
+        ]
+      },
+      "translations": [
+        {
+          "language": "tr",
+          "title": "Ölüm Defteri"
+        }
+      ]
+    },
+    {
+      "key": "night-control",
+      "control": true,
+      "tmdb": {
+        "id": 10331,
+        "original_title": "Night of the Living Dead",
+        "release_date": "1968-10-04",
+        "imdb_id": "tt0063350",
+        "runtime": 96
+      }
+    },
+    {
+      "key": "your-name",
+      "tmdb": {
+        "id": 372058,
+        "title": "Your Name.",
+        "original_title": "君の名は。",
+        "release_date": "2016-08-26",
+        "imdb_id": "tt5311514",
+        "runtime": 106,
+        "original_language": "ja",
+        "genres": [
+          {
+            "id": 16
+          }
+        ]
+      }
+    }
+  ]
+}

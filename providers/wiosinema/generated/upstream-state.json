@@ -1,0 +1,20 @@
+{
+  "updatedAt": "2026-12-17T13:07:17.842Z",
+  "repositories": {
+    "wiospor-public": {
+      "repo": "Wiojelt/WioSpor",
+      "ref": "master",
+      "sha": "89c97cda313efd0dcd416b30a1d7033b8d60473b"
+    },
+    "turksinema-source": {
+      "repo": "Wiojelt/TurkSinema-Source",
+      "ref": "main",
+      "sha": "7dd824a496e5f9d0c9f78ac18ae2b62ddc71a099"
+    },
+    "turkspor-source": {
+      "repo": "Wiojelt/TurkSpor-Source",
+      "ref": "main",
+      "sha": "f620cb9d93107cb5896d072e607f1b1a9b8b35f3"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-17T13:07:18.746Z",
+  "manifestName": "WioCinema",
+  "version": "1.0.0",
+  "providers": [
+    {
+      "id": "wiocinema-clipbox",
+      "name": "WioCinema • ClipBox",
+      "filename": "providers/wiocinema-clipbox.js"
+    },
+    {
+      "id": "wiocinema-cinestream",
+      "name": "WioCinema • CineStream",
+      "filename": "providers/wiocinema-cinestream.js"
+    },
+    {
+      "id": "wiocinema-mapple",
+      "name": "WioCinema • Mapple",
+      "filename": "providers/wiocinema-mapple.js"
+    },
+    {
+      "id": "wiocinema-bingebang",
+      "name": "WioCinema • BingeBang",
+      "filename": "providers/wiocinema-bingebang.js"
+    },
+    {
+      "id": "wiocinema-cinecat",
+      "name": "WioCinema • CineCat",
+      "filename": "providers/wiocinema-cinecat.js"
+    },
+    {
+      "id": "wiocinema-flixnetwork",
+      "name": "WioCinema • FlixNetwork",
+      "filename": "providers/wiocinema-flixnetwork.js"
+    },
+    {
+      "id": "wiocinema-watch2movies",
+      "name": "WioCinema • Watch2Movies",
+      "filename": "providers/wiocinema-watch2movies.js"
+    },
+    {
+      "id": "wiocinema-7reels",
+      "name": "WioCinema • 7Reels",
+      "filename": "providers/wiocinema-7reels.js"
+    },
+    {
+      "id": "wiocinema-velarium",
+      "name": "WioCinema • Velarium",
+      "filename": "providers/wiocinema-velarium.js"
+    },
+    {
+      "id": "wiocinema-newtane",
+      "name": "WioCinema • Newtane",
+      "filename": "providers/wiocinema-newtane.js"
+    }
+  ]
+}
