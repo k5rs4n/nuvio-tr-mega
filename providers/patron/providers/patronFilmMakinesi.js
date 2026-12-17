@@ -128,6 +128,46 @@ var BASE_HEADERS = {
   "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7"
 };
 var _resolvedUrl = null;
+function isStaleFilmHost(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./i, "").toLowerCase() === "filmmakinesi.to";
+  } catch (e) {
+    return /filmmakinesi\.to/i.test(String(url || ""));
+  }
+}
+function foldTitle(value) {
+  return String(value || "").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+function pickSearchCard(cards, titles) {
+  const wanted = titles.map(foldTitle).filter((title) => title.length >= 2);
+  const exact = cards.find((card) => wanted.includes(foldTitle(card.title)));
+  if (exact)
+    return exact;
+  return cards.find((card) => {
+    const title = foldTitle(card.title);
+    return wanted.some((item) => item.length >= 4 && (title.startsWith(item + " ") || item.startsWith(title + " ")));
+  }) || null;
+}
+function parseSearchCards(html) {
+  const cards = [];
+  const re = /<a\b([^>]*\bhref=["'][^"']+["'][^>]*)>([\s\S]*?)<\/a>/gi;
+  let match;
+  while ((match = re.exec(String(html || ""))) !== null) {
+    const attrs = match[1];
+    const href = (attrs.match(/\bhref=["']([^"']+)["']/i) || [])[1];
+    if (!href || /\/(?:filmler-|yabanci-dizi-|tur\/|ulke\/|yil\/)/i.test(href))
+      continue;
+    const titleAttr = (attrs.match(/\btitle=["']([^"']+)["']/i) || [])[1];
+    const alt = (match[2].match(/\balt=["']([^"']+)["']/i) || [])[1];
+    const titled = (match[2].match(/mini-poster-title[^>]*>([^<]+)/i) || [])[1];
+    const text = match[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const title = (titleAttr || titled || alt || text || "").trim();
+    if (!title || title.length > 120)
+      continue;
+    cards.push({ href, title });
+  }
+  return cards;
+}
 function fetchWithTimeout(url, options = {}, timeoutMs = 8e3) {
   return new Promise((resolve, reject) => {
     let timer;
@@ -165,6 +205,10 @@ function resolveBaseUrl() {
             if (url.endsWith("/"))
               url = url.slice(0, -1);
             if (url.startsWith("http")) {
+              if (isStaleFilmHost(url)) {
+                console.log(`[${PROVIDER_NAME}] GitHub domain yok sayildi (filmmakinesi.to): ${url}`);
+                break;
+              }
               _resolvedUrl = url;
               console.log(`[${PROVIDER_NAME}] Aktif domain (GitHub): ${url}`);
               return url;
@@ -176,15 +220,17 @@ function resolveBaseUrl() {
       console.warn(`[${PROVIDER_NAME}] GitHub domain \xE7ekilemedi: ${e.message}`);
     }
     for (const domain of KNOWN_DOMAINS) {
+      if (isStaleFilmHost(domain))
+        continue;
       try {
         const r = yield fetchWithTimeout(`${domain}/`, {
           method: "HEAD",
           headers: BASE_HEADERS
         }, 6e3);
         if (r.status < 500) {
-          _resolvedUrl = domain;
-          console.log(`[${PROVIDER_NAME}] Aktif domain (Fallback): ${domain}`);
-          return domain;
+          _resolvedUrl = domain.replace(/\/$/, "");
+          console.log(`[${PROVIDER_NAME}] Aktif domain (Fallback): ${_resolvedUrl}`);
+          return _resolvedUrl;
         }
       } catch (_) {
       }
@@ -594,13 +640,13 @@ function extractStreams(tmdbId, mediaType, season, episode) {
     try {
       const startTime = Date.now();
       const isTv = mediaType === "tv" || mediaType === "series";
-      const baseUrl = yield resolveBaseUrl();
+      let baseUrl = yield resolveBaseUrl();
       if (!baseUrl) {
         console.warn(`[${PROVIDER_NAME}] Sa\u011Flay\u0131c\u0131 adresi al\u0131namad\u0131.`);
         return [];
       }
       console.log(`[${PROVIDER_NAME}] [1/4] IMDb ID \xE7\xF6z\xFCmleniyor (TMDB: ${tmdbId})...`);
-      const { imdbId, trTitle } = yield getTmdbInfo(tmdbId, mediaType);
+      const { imdbId, trTitle, origTitle } = yield getTmdbInfo(tmdbId, mediaType);
       if (!imdbId) {
         console.warn(`[${PROVIDER_NAME}] IMDb ID bulunamad\u0131: ${tmdbId}`);
         return [];
@@ -609,40 +655,59 @@ function extractStreams(tmdbId, mediaType, season, episode) {
       console.log(`[${PROVIDER_NAME}] IMDb: ${imdbFull} | Ba\u015Fl\u0131k: ${trTitle || "-"}`);
       console.log(`[${PROVIDER_NAME}] [2/4] HTML aramas\u0131 yap\u0131l\u0131yor (${imdbFull})...`);
       let contentUrl = null;
-      try {
-        const searchRes = yield fetch(`${baseUrl}/?s=${encodeURIComponent(imdbFull)}`, {
-          headers: { "User-Agent": UA_BROWSER, "Referer": baseUrl + "/" },
-          signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(5e3) : void 0
-        });
-        if (searchRes.ok) {
-          const searchHtml = yield searchRes.text();
-          const links = matchAll(/href=["']((?:https?:\/\/[^"']*)?\/(?:film|dizi)\/[^"']+)["']/gi, searchHtml);
-          for (const link of links) {
-            const url = link[1];
-            if (["/filmler-", "/yabanci-dizi-", "/tur/", "/ulke/"].some((s) => url.includes(s)))
+      const queries = [];
+      for (const query of [origTitle, trTitle, imdbFull]) {
+        if (query && !queries.includes(query))
+          queries.push(query);
+      }
+      let switchedFromTo = false;
+      for (const query of queries) {
+        const endpoints = [
+          `${baseUrl}/?knl_ajax_search=1&s=${encodeURIComponent(query)}`,
+          `${baseUrl}/?s=${encodeURIComponent(query)}`
+        ];
+        for (const endpoint of endpoints) {
+          try {
+            const searchRes = yield fetch(endpoint, {
+              headers: {
+                "User-Agent": UA_BROWSER,
+                "Referer": baseUrl + "/",
+                "X-Requested-With": "XMLHttpRequest"
+              },
+              signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(5e3) : void 0
+            });
+            if ((searchRes.status === 403 || searchRes.status === 451) && isStaleFilmHost(endpoint) && !switchedFromTo) {
+              switchedFromTo = true;
+              _resolvedUrl = KNOWN_DOMAINS[0].replace(/\/$/, "");
+              baseUrl = _resolvedUrl;
+              console.log(`[${PROVIDER_NAME}] filmmakinesi.to engellendi, ${baseUrl} deneniyor.`);
+              queries.push(query);
+              break;
+            }
+            if (!searchRes.ok)
               continue;
-            const isDizi = url.includes("/dizi/");
-            if (isTv && isDizi) {
-              contentUrl = fixUrl(url, baseUrl);
+            const searchHtml = yield searchRes.text();
+            if (!searchHtml || searchHtml.trim().length < 20)
+              continue;
+            const cards = parseSearchCards(searchHtml);
+            const matched = pickSearchCard(cards, [origTitle, trTitle]);
+            if (matched) {
+              contentUrl = fixUrl(matched.href, baseUrl);
               break;
             }
-            if (!isTv && !isDizi) {
-              contentUrl = fixUrl(url, baseUrl);
-              break;
+            if (query === imdbFull) {
+              const imdbCard = cards.find((card) => (card.href + " " + card.title).toLowerCase().includes(imdbFull.toLowerCase()));
+              if (imdbCard)
+                contentUrl = fixUrl(imdbCard.href, baseUrl);
             }
+          } catch (e) {
+            console.warn(`[${PROVIDER_NAME}] Arama hatas\u0131: ${e.message}`);
           }
-          if (!contentUrl) {
-            for (const link of links) {
-              const url = link[1];
-              if (!["/filmler-", "/yabanci-dizi-", "/tur/", "/ulke/"].some((s) => url.includes(s))) {
-                contentUrl = fixUrl(url, baseUrl);
-                break;
-              }
-            }
-          }
+          if (contentUrl)
+            break;
         }
-      } catch (e) {
-        console.warn(`[${PROVIDER_NAME}] Arama hatas\u0131: ${e.message}`);
+        if (contentUrl)
+          break;
       }
       if (!contentUrl) {
         console.warn(`[${PROVIDER_NAME}] \u0130\xE7erik bulunamad\u0131.`);

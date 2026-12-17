@@ -585,6 +585,52 @@ function Ce(str) {
   }
   return null;
 }
+function extractHtmlPlayers(html, baseUrl) {
+  const text = String(html || "");
+  const found = [];
+  const push = (raw) => {
+    if (!raw)
+      return;
+    let url = String(raw).trim().replace(/\\u0026/g, "&").replace(/\\\//g, "/");
+    if (url.startsWith("//"))
+      url = "https:" + url;
+    else if (url.startsWith("/") && baseUrl)
+      url = baseUrl.replace(/\/$/, "") + url;
+    if (!/^https?:\/\//i.test(url))
+      return;
+    if (/\.(?:png|jpe?g|webp|gif|svg|css|js|ico)(?:\?|$)/i.test(url))
+      return;
+    if (/youtube\.com|youtu\.be|dailymotion\.com/i.test(url))
+      return;
+    if (!/pichive|dplayer|iframe\.php|np\.php|nm\.php|vidmoly|ok\.ru|okru|sibnet|rapidvid|\/vx\/|\/vod\/|\.m3u8|player|embed/i.test(url))
+      return;
+    if (!found.includes(url))
+      found.push(url);
+  };
+  const iframeRe = /<iframe\b[^>]*?(?:data-src|src)=["']([^"']+)["']/gi;
+  let match;
+  while ((match = iframeRe.exec(text)))
+    push(match[1]);
+  const urlRe = /((?:https?:)?\/\/[^"'\s<>\\]+)/gi;
+  while ((match = urlRe.exec(text))) {
+    if (/pichive|dplayer|iframe\.php|np\.php|nm\.php|vidmoly|\.m3u8/i.test(match[1]))
+      push(match[1]);
+  }
+  found.sort((a, b) => {
+    const rank = (url) => /pichive|iframe\.php|dplayer/.test(url) ? 0 : /\.m3u8/.test(url) ? 1 : 2;
+    return rank(a) - rank(b);
+  });
+  return found.slice(0, 8);
+}
+function pageFromHtml(url, html, baseUrl) {
+  if (!html || /Sayfa bulunamad/i.test(String(html).slice(0, 1500)))
+    return null;
+  const secureData = E0(html);
+  const htmlPlayers = extractHtmlPlayers(html, baseUrl);
+  if (!secureData && htmlPlayers.length === 0)
+    return null;
+  return { url, html, secureData, htmlPlayers };
+}
 function E0(html) {
   if (!html)
     return null;
@@ -1182,14 +1228,7 @@ function ur(_0, _1) {
         }, 8e3);
         if (res.ok) {
           let html = yield res.text();
-          let secureData = E0(html);
-          if (secureData) {
-            return {
-              url: res.url || candUrl,
-              html,
-              secureData
-            };
-          }
+          return pageFromHtml(res.url || candUrl, html, baseUrl);
         }
       } catch (e) {
       }
@@ -1227,14 +1266,7 @@ function xr(_0, _1, _2, _3) {
         }, 8e3);
         if (res.ok) {
           let html = yield res.text();
-          let secureData = E0(html);
-          if (secureData) {
-            return {
-              url: res.url || candUrl,
-              html,
-              secureData
-            };
-          }
+          return pageFromHtml(res.url || candUrl, html, baseUrl);
         }
       } catch (e) {
       }
@@ -1287,14 +1319,9 @@ function xr(_0, _1, _2, _3) {
               }, 8e3);
               if (epRes.ok) {
                 let epHtml = yield epRes.text();
-                let epSec = E0(epHtml);
-                if (epSec) {
-                  return {
-                    url: epRes.url || epUrl,
-                    html: epHtml,
-                    secureData: epSec
-                  };
-                }
+                let page = pageFromHtml(epRes.url || epUrl, epHtml, baseUrl);
+                if (page)
+                  return page;
               }
             }
           }
@@ -1526,17 +1553,25 @@ function extractStreams(tmdbId, mediaType, season, episode) {
     }
     console.log(`${PROVIDER_TAG} Icerik bulundu: "${searchRes.title}" (slug: ${searchRes.slug})`);
     let pageData = isTv ? yield xr(baseUrl, searchRes.slug, season || 1, episode || 1, UA_BROWSER) : yield ur(baseUrl, searchRes.slug, UA_BROWSER);
-    if (!pageData || !pageData.secureData) {
-      console.warn(`${PROVIDER_TAG} Sayfa veya secureData blogu alinamadi.`);
+    if (!pageData) {
+      console.warn(`${PROVIDER_TAG} Sayfa alinamadi.`);
       return [];
     }
     let { url: pageUrl, secureData } = pageData;
-    let dataObj = Ce(secureData) || Te(secureData);
-    if (!dataObj) {
-      console.error(`${PROVIDER_TAG} secureData desifre edilemedi.`);
+    let rawSources = [];
+    if (secureData) {
+      let dataObj = Ce(secureData) || Te(secureData);
+      if (dataObj)
+        rawSources = extractSourcesFromSecureData(dataObj, "SelcukFlix");
+    }
+    for (const iframe of pageData.htmlPlayers || []) {
+      if (!rawSources.some((source) => source.iframe === iframe))
+        rawSources.push({ name: "SelcukFlix", lang: "", iframe });
+    }
+    if (rawSources.length === 0) {
+      console.warn(`${PROVIDER_TAG} Sayfa veya secureData blogu alinamadi.`);
       return [];
     }
-    let rawSources = extractSourcesFromSecureData(dataObj, "SelcukFlix");
     let seenIframes = /* @__PURE__ */ new Set();
     let uniqueSources = [];
     for (let s of rawSources) {
@@ -1565,6 +1600,24 @@ function extractStreams(tmdbId, mediaType, season, episode) {
     let seenHls = /* @__PURE__ */ new Set();
     for (let source of uniqueSources) {
       try {
+        if (/\.m3u8(?:\?|$)/i.test(source.iframe || "")) {
+          if (!seenHls.has(source.iframe)) {
+            seenHls.add(source.iframe);
+            results.push(ia({
+              name: "SelcukFlix",
+              url: source.iframe,
+              inspection: null,
+              quality: "1080p",
+              format: "m3u8",
+              headers: {
+                "User-Agent": UA_BROWSER,
+                "Referer": pageUrl,
+                "Origin": baseUrl
+              }
+            }));
+          }
+          continue;
+        }
         let res = yield _n(source.iframe, pageUrl);
         if (res && res.hlsUrl && !seenHls.has(res.hlsUrl)) {
           seenHls.add(res.hlsUrl);
