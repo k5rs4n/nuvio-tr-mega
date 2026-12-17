@@ -3,7 +3,7 @@
     "name":  "NuvioTR Mega Plugin",
     "description":  "nuviotr.github.io Nuvio pluginlerinin tek pakette birleştirilmiş hali (10 kaynak, topluluk scraperları).",
     "logo":  "https://nuviotr.github.io/images/nuviotr.svg",
-    "version":  "0.1.1",
+    "version":  "0.1.2",
     "author":  "NuvioTR Mega (kaynak: ilgili plugin yazarları)",
     "scrapers":  [
                      {
@@ -226,7 +226,7 @@
                      {
                          "id":  "filmekseni",
                          "name":  "!FilmEkseni",
-                         "logo":  "https://www.google.com/s2/favicons?domain=filmekseni.vip\u0026sz=128",
+                         "logo":  "https://www.google.com/s2/favicons?domain=filmekseni.pro\u0026sz=128",
                          "version":  "0.1.0",
                          "filename":  "providers/manitux/providers/filmekseni.js",
                          "supportedTypes":  [
