@@ -124,7 +124,7 @@ function fetchJSON(_0) {
 // src/patronDizify/tmdb.js
 var import_cheerio_without_node_native = __toESM(require("cheerio-without-node-native"));
 var TMDB_API = "https://api.themoviedb.org/3";
-var TMDB_API_KEY = "500330721680edb6d5f7f12ba7cd9023";
+var TMDB_API_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 var PROVIDER_TAG = "[Dizify]";
 var TMDB_SCRAPE_HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",

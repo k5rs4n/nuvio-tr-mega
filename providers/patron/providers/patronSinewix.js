@@ -146,7 +146,7 @@ function getTmdbTitle(tmdbId, mediaType) {
       }
       if (!trTitle || !origTitle) {
         console.log(`[SineWix] TMDB Scrape failed or partial, using API fallback...`);
-        const apiKey = "500330721680edb6d5f7f12ba7cd9023";
+        const apiKey = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
         const apiUrl = `https://api.themoviedb.org/3/${type}/${tmdbId}?api_key=${apiKey}&language=tr-TR`;
         const apiRes = yield fetch(apiUrl);
         if (apiRes.ok) {

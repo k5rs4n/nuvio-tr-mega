@@ -132,7 +132,7 @@ function fetchText(_0) {
 }
 
 // src/patronDiziyou/tmdb.js
-var TMDB_API_KEY = "500330721680edb6d5f7f12ba7cd9023";
+var TMDB_API_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 var PROVIDER_TAG2 = "[Diziyou]";
 function decodeHtml(text) {
   return (text || "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#039;/g, "'");

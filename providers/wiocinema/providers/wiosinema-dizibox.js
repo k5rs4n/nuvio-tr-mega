@@ -651,7 +651,7 @@ var DEFAULT_SITE = 'https://www.dizibox.live';
 function settings() {
   var root = typeof globalThis !== 'undefined' ? globalThis : {};
   var saved = root.SCRAPER_SETTINGS || {};
-  return { site: u.siteUrl(saved.siteUrl || DEFAULT_SITE) || DEFAULT_SITE, key: String(saved.tmdbApiKey || root.TMDB_API_KEY || '4e44d9029b1270a757cddc766a1bcb63').trim(), session: http.session() };
+  return { site: u.siteUrl(saved.siteUrl || DEFAULT_SITE) || DEFAULT_SITE, key: String(saved.tmdbApiKey || root.TMDB_API_KEY || (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"").trim(), session: http.session() };
 }
 
 function metadata(id, cfg) {

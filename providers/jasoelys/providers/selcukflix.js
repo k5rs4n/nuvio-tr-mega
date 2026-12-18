@@ -50,7 +50,7 @@
 // Nuvio provider for selcukflix.app (pichive / NP_CONFIG player).
 // Hermes uyumludur: async/await yoktur, sadece Promise zincirleri kullanilir.
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36';
-const TMDB_API_KEY = '439c478a771f35c05022f9feabcca01c';
+const TMDB_API_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 
 const SELCUKFLIX_BASE = 'https://selcukflix.app';
 

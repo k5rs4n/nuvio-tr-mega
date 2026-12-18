@@ -57,7 +57,7 @@
   var BASE_URL = "https://4k-hd.club";
   var TAKEFILE_HOME = "https://takefile.link/";
   var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
-  var TMDB_API_KEY_FALLBACK = "439c478a771f35c05022f9feabcca01c";
+  var TMDB_API_KEY_FALLBACK = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
   var REQUEST_TIMEOUT = 20000;
   var MAX_LINKS = 4;
   var TAG = "[4khdclub]";

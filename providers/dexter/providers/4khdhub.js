@@ -69,7 +69,7 @@ var __async = (__this, __arguments, generator) => {
 };
 // Calisan domain: domains.json'dan gunellenir; yedek olarak 4khdhub.one kullanilir.
 var BASE_URL = "https://4khdhub.one";
-var TMDB_API_KEY = "439c478a771f35c05022f9feabcca01c";
+var TMDB_API_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 var USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 var PLAY_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36";
 var DOMAINS_URL = "https://raw.githubusercontent.com/phisher98/TVVVV/refs/heads/main/domains.json";

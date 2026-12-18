@@ -55,7 +55,7 @@
   var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
   // Diger provider'larla ayni ortak TMDB v3 anahtari. Kullanici ayarlardan
   // kendi anahtarini girerse o kullanilir.
-  var TMDB_API_KEY_FALLBACK = "439c478a771f35c05022f9feabcca01c";
+  var TMDB_API_KEY_FALLBACK = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 
   function fetchWithTimeout(url, options, timeout) {
     // QuickJS (mobil/TV box) ortaminda setTimeout tanimli olmayabilir.

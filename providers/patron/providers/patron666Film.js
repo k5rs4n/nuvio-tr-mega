@@ -102,7 +102,7 @@ function fixUrl(url) {
 }
 
 // src/patron666Film/tmdb.js
-var TMDB_API_KEY = "500330721680edb6d5f7f12ba7cd9023";
+var TMDB_API_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 var PROVIDER_TAG = "[Patron666Film]";
 function getTmdbTitleFromHtml(tmdbId, mediaType) {
   return __async(this, null, function* () {

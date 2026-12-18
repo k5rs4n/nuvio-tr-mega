@@ -261,7 +261,7 @@ var FALLBACK_TMDB_KEYS = [
   "68e094699525b18a70bab2f86b1fa706",
   "246ec6ffbbd6c05d76ad714241e3dcd1",
   "1865f43a0549ca50d341dd9ab8b29f49",
-  "500330721680edb6d5f7f12ba7cd9023"
+  (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||""
 ];
 var imdbIdCache = /* @__PURE__ */ new Map();
 var tmdbTitlesCache = /* @__PURE__ */ new Map();

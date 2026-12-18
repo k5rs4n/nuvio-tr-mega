@@ -24,7 +24,7 @@ var __async = (__this, __arguments, generator) => {
 };
 
 // src/patronMulti/extractor.js
-var TMDB_API_KEY = "500330721680edb6d5f7f12ba7cd9023";
+var TMDB_API_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 var VERSION = "3.1.0";
 var VIDLINK_HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",

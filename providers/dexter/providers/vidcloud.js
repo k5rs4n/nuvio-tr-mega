@@ -39,7 +39,7 @@
   var REGIONS = ["miami", "boise", "seattle", "atlanta", "phoenix", "portland"];
   var REF = "https://www.vidy.st/";
   var UA = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36";
-  var TMDB_KEY = "90b2cae8d7161e8ba0f3836240d7d352";
+  var TMDB_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
   var TIMEOUT = 12000;
 
   var L = [1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993, 2453635748, 2870763221, 3624381080, 310598401, 607225278, 1426881987, 1925078388, 2162078206, 2614888103, 3248222580];

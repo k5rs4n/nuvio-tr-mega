@@ -59,7 +59,7 @@
   var SITE = EMBED + "/";
   // Mobil UA: Cloudflare /api/* isteklerini masaustu UA ile blokluyor.
   var UA = "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.7977.167 Mobile Safari/537.36";
-  var TMDB_KEY = "90b2cae8d7161e8ba0f3836240d7d352";
+  var TMDB_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
   var TIMEOUT = 12000;
   var MAX_STREAMS = 12;
   var MAX_SUBS = 40;

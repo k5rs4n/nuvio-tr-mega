@@ -57,7 +57,7 @@
   g.clearTimeout = function(id){ delete q[id]; };
 })();var BASE_URL = 'https://hdfilmdelisi1.com';
 var USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
-var TMDB_API_KEY = '439c478a771f35c05022f9feabcca01c';
+var TMDB_API_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 var TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 var CINEMETA_URL = 'https://v3-cinemeta.strem.io/meta/';
 

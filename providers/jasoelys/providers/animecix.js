@@ -532,7 +532,7 @@ var DEBUG = (function () {
 /* ------------------------------- log -------------------------------- */
 
 
-var TMDB_KEY = '439c478a771f35c05022f9feabcca01c';
+var TMDB_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 
 var TMDB_BASE = 'https://api.themoviedb.org/3';
 

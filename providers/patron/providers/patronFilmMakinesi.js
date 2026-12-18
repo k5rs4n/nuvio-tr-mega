@@ -169,7 +169,7 @@ function fixUrl(url, baseUrl) {
 }
 
 // src/patronFilmMakinesi/tmdb.js
-var TMDB_API_KEY = "500330721680edb6d5f7f12ba7cd9023";
+var TMDB_API_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 function getTmdbInfo(tmdbId, mediaType) {
   return __async(this, null, function* () {
     var _a;

@@ -304,7 +304,7 @@ function fixUrl(url, baseUrl) {
 
 // src/patronDizipal/tmdb.js
 var FALLBACK_TMDB_KEYS = [
-  "500330721680edb6d5f7f12ba7cd9023"
+  (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||""
 ];
 var imdbIdCache = /* @__PURE__ */ new Map();
 var tmdbTitlesCache = /* @__PURE__ */ new Map();

@@ -139,7 +139,7 @@ function fetchText(_0) {
 
 // src/patrondortkhd/tmdb.js
 var import_cheerio_without_node_native = __toESM(require("cheerio-without-node-native"));
-var TMDB_API_KEY = "500330721680edb6d5f7f12ba7cd9023";
+var TMDB_API_KEY = (typeof globalThis!=="undefined"&&globalThis.TMDB_API_KEY)||"";
 function getTmdbTitle(tmdbId, mediaType) {
   return __async(this, null, function* () {
     try {
