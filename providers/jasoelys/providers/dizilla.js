@@ -1158,8 +1158,82 @@ function findBestArama(tmdb, base, token, timeoutMs) {
     }
     var hits = parseSearch(r.text, tmdb);
     dzlog('   arama ' + r.status + ' ' + ms + 'ms -> ' + hits.length + ' aday' + (hits.length ? ' (' + hits[0].url + ')' : ''));
-    return { hits: hits, ok: true, token: tk };
+    if (hits.length) return { hits: hits, ok: true, token: tk };
+    return searchApi(tmdb, base).then(function (apiHits) {
+      dzlog('   api/mj -> ' + apiHits.length + ' aday' + (apiHits.length ? ' (' + apiHits[0].url + ')' : ''));
+      return { hits: apiHits, ok: true, token: tk };
+    });
   });
+}
+
+function parseApiItems(payload, tmdb) {
+  var data = payload;
+  if (typeof data === 'string') {
+    try { data = JSON.parse(data); } catch (e) { return []; }
+  }
+  if (!data || typeof data !== 'object') return [];
+  var items = data.items;
+  if (!Array.isArray(items) && data.result) items = data.result.items || data.result;
+  if (!Array.isArray(items) && Array.isArray(data.data)) items = data.data;
+  if (!Array.isArray(items)) return [];
+  var hits = [];
+  var seen = [];
+  for (var i = 0; i < items.length && i < 40; i++) {
+    var it = items[i];
+    if (!it || typeof it !== 'object') continue;
+    if (it.title_type && it.title_type !== 'series' && it.title_type !== 'movie') continue;
+    var title = it.title || it.name || '';
+    var original = it.original_title || it.original_name || '';
+    var year = Number(it.year || it.release_year) || null;
+    var imdb = String(it.imdb || it.imdb_id || it.imdbId || '');
+    var path = it.url || it.path || '';
+    if (!path && it.slug) path = '/dizi/' + String(it.slug).replace(/^\/+/, '');
+    if (path && path.charAt(0) !== '/' && path.indexOf('http') !== 0) path = '/' + path;
+    if (!path || seen.indexOf(path) !== -1) continue;
+    var score = 0;
+    if (tmdb.imdb && imdb && imdb.toLowerCase() === String(tmdb.imdb).toLowerCase()) score = 100;
+    else if (title) score = E.bestTitleScore(title, tmdb.titles, year, tmdb.year);
+    if (score < 60 && original) score = Math.max(score, E.bestTitleScore(original, tmdb.titles, year, tmdb.year));
+    if (score < 60) continue;
+    seen.push(path);
+    hits.push({ url: path, score: score });
+  }
+  hits.sort(function (a, b) { return b.score - a.score; });
+  return hits;
+}
+
+function searchApi(tmdb, base) {
+  var token = (searchTokens(tmdb)[0] || tmdb.primary || '');
+  if (!token) return Promise.resolve([]);
+  return E.httpGet(base + '/api/mj', {
+    method: 'POST',
+    headers: Object.assign({}, withRef(base), {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      'Origin': base
+    }),
+    body: JSON.stringify({
+      action: 'getBrowseTitles',
+      params: [token, 'dizi', null, null, null, null, null, 'rec', 1, 24]
+    }),
+    timeout: DZL_TIMEOUT,
+    accept: 'application/json'
+  }).then(function (r) {
+    if (!r || !r.ok || !r.text) return [];
+    try { return parseApiItems(JSON.parse(r.text).result || JSON.parse(r.text), tmdb); }
+    catch (e) { return []; }
+  }).catch(function () { return []; });
+}
+
+function episodeLinks(html, season, episode) {
+  var re = /href="(\/[^"#?]*-(\d+)-sezon-(\d+)-bolum(?:-[a-z0-9]+)?)"/gi;
+  var out = [];
+  for (var guard = 0; guard < 300; guard++) {
+    var m = re.exec(String(html || ''));
+    if (!m) break;
+    if (Number(m[2]) === Number(season) && Number(m[3]) === Number(episode) && out.indexOf(m[1]) === -1) out.push(m[1]);
+  }
+  return out;
 }
 
 // Ana host: token'lari sirayla dene. Host yanit vermezse (timeout/ag hatasi)
@@ -1489,6 +1563,30 @@ function getStreams(tmdbId, mediaType, season, episode) {
       }
       urlList = urlList.slice(0, 3);
 
+      function pushUnique(list, value) {
+        if (value && list.indexOf(value) === -1) list.push(value);
+      }
+      var seriesPages = res.hits.slice(0, 2).map(function (h) {
+        var path = String(h.url || '');
+        if (isMovie || /-\d+-sezon-\d+-bolum/i.test(path)) return null;
+        return path.indexOf('http') === 0 ? path : (base + (path.charAt(0) === '/' ? path : '/' + path));
+      }).filter(Boolean);
+
+      function loadSeriesEpisodes(index, list) {
+        if (index >= seriesPages.length) return Promise.resolve(list);
+        return E.httpGet(seriesPages[index], { headers: withRef(base), timeout: DZL_TIMEOUT }).then(function (page) {
+          if (page && page.ok) {
+            episodeLinks(page.text, s, e).forEach(function (path) {
+              pushUnique(list, path.indexOf('http') === 0 ? path : base + path);
+            });
+          }
+          return loadSeriesEpisodes(index + 1, list);
+        }).catch(function () { return loadSeriesEpisodes(index + 1, list); });
+      }
+
+      return loadSeriesEpisodes(0, []).then(function (fromSeries) {
+        var merged = fromSeries.concat(urlList).slice(0, 4);
+        urlList = merged;
       function step() {
         if (i >= urlList.length) { dzlog('adim=3 sayfa: tum adaylar denendi, sonuc yok'); return Promise.resolve(null); }
         if (Date.now() - tStart > DZL_TOTAL_BUDGET) { dzlog('adim=3 sayfa: sure butcesi doldu'); return Promise.resolve(null); }
@@ -1509,6 +1607,7 @@ function getStreams(tmdbId, mediaType, season, episode) {
         });
       }
       return step();
+      });
     });
   }).then(function (ctx) {
     if (!ctx) return [];
