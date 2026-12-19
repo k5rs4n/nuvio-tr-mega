@@ -20,7 +20,7 @@ Environment=RATE_WINDOW_SEC=60
 Environment=TRUST_PROXY=1
 Environment=DEBUG_LOGS=0
 EnvironmentFile=-%h/.config/nuvio-composer-publisher.env
-ExecStart=%h/.local/node24/bin/node %h/nuvio-tr-mega/composer/node_modules/tsx/dist/cli.mjs server/index.ts
+ExecStart=/usr/bin/env node %h/nuvio-tr-mega/composer/node_modules/tsx/dist/cli.mjs server/index.ts
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true

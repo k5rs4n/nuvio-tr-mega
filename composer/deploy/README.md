@@ -6,7 +6,7 @@ bu yüzden Composer'dan yayın yaptıktan sonra sunucuyu yeniden başlatmak gere
 
 ## Ön koşullar (M2: `ssh server`)
 
-- Node 22+ (`~/.local/node24/bin/node`; farklıysa unit dosyasındaki `ExecStart` yolunu güncelle).
+- Node 22+ (`node` PATH'te olmalı; unit `ExecStart=/usr/bin/env node` kullanır).
 - Depo kopyası: `~/nuvio-tr-mega` (farklıysa `WorkingDirectory` ve `ExecStart` yollarını güncelle).
 - Bağımlılıklar: `cd ~/nuvio-tr-mega/composer && npm ci`.
 - Tailscale Funnel, Tailscale admin konsolunda düğüm (node) için etkinleştirilmiş olmalı (Funnel node attribute).
