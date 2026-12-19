@@ -1,7 +1,7 @@
 # Yayıncı Modu Sunucusu — M2 Dağıtımı
 
-Sunucu (`composer/server/`) Node 22+ ile çalışır, yalnızca `127.0.0.1:8787` üzerini dinler ve dışarıya Tailscale Funnel
-üzerinden açılır. Yayınlanan veriler `custom` dalındaki `manifest.json` ve `_custom/config.json` dosyalarından okunur;
+Sunucu (`composer/server/`) Node 22+ ile çalışır ve varsayılan olarak yalnızca `127.0.0.1:8787` üzerini dinler; dışarıya
+Tailscale Funnel, Cloudflare tüneli veya `HOST=0.0.0.0` ile tailnet üzerinden açılır. Yayınlanan veriler `custom` dalındaki `manifest.json` ve `_custom/config.json` dosyalarından okunur;
 bu yüzden Composer'dan yayın yaptıktan sonra sunucuyu yeniden başlatmak gerekmez (TTL kadar sonra yenilenir).
 
 ## Ön koşullar (M2: `ssh server`)
@@ -94,7 +94,16 @@ Yalnızca `_custom/config.json` içinde tanımlı, etkin slug'lar ve geçerli to
 
 ## Güvenlik notları
 
-- Sunucu yalnızca `127.0.0.1` dinler; dış erişim Funnel üzerindendir. `TRUST_PROXY=1` yalnızca Funnel arkasında anlamlıdır.
+- Varsayılan olarak sunucu yalnızca `127.0.0.1` dinler; dış erişim Funnel/tünel üzerindendir. `TRUST_PROXY=1` yalnızca
+  bir proxy arkasında anlamlıdır.
+- Tailnet içinden doğrudan erişim gerekiyorsa `HOST=0.0.0.0` (tüm arayüzler) veya `HOST=100.x.y.z` (yalnızca Tailscale
+  arayüzü) ayarla; bu durumda `http://<tailscale-ip>:8787` tailnet'teki tüm cihazlardan (PC dahil) çalışır ve root
+  gerekmez. İnternete açık değildir; yalnızca tailnet üyeleri erişebilir. SSH port-forward alternatifi:
+  `ssh -N -L 8787:127.0.0.1:8787 user@host` → `http://127.0.0.1:8787`.
+- Cloudflare Quick Tunnel kullanılıyorsa URL her `cloudflared` yeniden başlatmasında değişir; `custom` dalındaki
+  `serverBase`'i güncel tutmak için `nuvio-composer-sync-server-base.timer` (2 dk) + `nuvio-composer-sync-server-base.sh`
+  kullanılabilir. Karşılaştırma raw CDN yerine GitHub API üzerinden yapılmalıdır; aksi halde cache nedeniyle her turda
+  yeniden yayın (sayaç artışı) olur.
 - Sağlayıcı kodu `node:vm` bağlamında çalışır; giden tüm HTTP istekleri SSRF korumasından geçer (loopback, özel ağ,
   CGNAT/Tailscale `100.64.0.0/10`, link-local/metadata, `.ts.net`, `.local` ve benzeri adresler engellenir; yönlendirmeler
   her adımda yeniden doğrulanır).
