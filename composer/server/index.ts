@@ -32,9 +32,14 @@ const loader = new ConfigLoader({
   log,
 });
 
+const tmdbApiKey = env.TMDB_API_KEY || '';
+if (!tmdbApiKey) {
+  console.warn('TMDB_API_KEY is not set; providers that resolve TMDB metadata will return no streams.');
+}
 const runtime = new ProviderRuntime({
   guardedFetch: createGuardedFetch(),
   timeoutMs: Number(env.PROVIDER_TIMEOUT_MS || 12000),
+  tmdbApiKey,
 });
 
 const handler = createHandler({

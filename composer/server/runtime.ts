@@ -28,6 +28,8 @@ export interface ProviderRuntimeOptions {
   maxResponseBytes?: number;
   /** Max captured console lines per run. */
   logLimit?: number;
+  /** Host-provided TMDB v3 key exposed as globalThis.TMDB_API_KEY (as Nuvio does). */
+  tmdbApiKey?: string;
 }
 
 interface SandboxMessage {
@@ -208,6 +210,7 @@ export class ProviderRuntime {
   private initTimeoutMs: number;
   private maxResponseBytes: number;
   private logLimit: number;
+  private tmdbApiKey: string;
 
   constructor(opts: ProviderRuntimeOptions = {}) {
     this.guardedFetch = opts.guardedFetch || createGuardedFetch();
@@ -215,6 +218,7 @@ export class ProviderRuntime {
     this.initTimeoutMs = opts.initTimeoutMs ?? 5000;
     this.maxResponseBytes = opts.maxResponseBytes ?? 8 * 1024 * 1024;
     this.logLimit = opts.logLimit ?? 40;
+    this.tmdbApiKey = opts.tmdbApiKey || '';
   }
 
   async getStreams(source: string, filename: string, args: StreamCallArgs): Promise<ProviderRunResult> {
@@ -345,6 +349,7 @@ export class ProviderRuntime {
       Buffer,
       crypto: globalThis.crypto,
       structuredClone: globalThis.structuredClone,
+      TMDB_API_KEY: this.tmdbApiKey,
       module: { exports: {} },
       exports: {},
       __filename: filename,

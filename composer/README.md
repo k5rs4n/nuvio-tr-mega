@@ -95,6 +95,7 @@ M2 dağıtımı ve Tailscale Funnel için: [`deploy/README.md`](deploy/README.md
 | `RATE_LIMIT` / `RATE_WINDOW_SEC` | `180` / `60` | IP başına kayan pencere istek bütçesi |
 | `TRUST_PROXY` | `0` (unit'te `1`) | `X-Forwarded-For` ilk IP'sini kullan |
 | `DEBUG_LOGS` | `0` | Kaynak kimliği/sonuç/süre logu (token ve sorgu asla loglanmaz) |
+| `TMDB_API_KEY` | boş | Sağlayıcılara `globalThis.TMDB_API_KEY` olarak verilen TMDB v3 anahtarı (repoya yazılmaz; boşsa TMDB metadata isteyen sağlayıcılar sonuç döndürmez) |
 
 ### Çalışma zamanı ve güvenlik
 

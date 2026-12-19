@@ -42,7 +42,12 @@ PROVIDER_TIMEOUT_MS=12000
 CONFIG_TTL_SEC=60
 PROVIDER_TTL_SEC=300
 DEBUG_LOGS=0
+TMDB_API_KEY=<TMDB v3 anahtarı>
 ```
+
+`TMDB_API_KEY` gizli bilgidir; repoya/commit'e yazılmaz, yalnızca bu `chmod 600` dosyada tutulur ve
+sağlayıcı sandbox'ına `globalThis.TMDB_API_KEY` olarak verilir. Boşsa TMDB metadata'sına ihtiyaç
+duyan sağlayıcılar stream döndürmez.
 
 `DEBUG_LOGS=1` yalnızca kaynak kimliği/sonuç sayısı/süre basar; token veya sorgu dizesi asla loglanmaz.
 

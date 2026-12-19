@@ -145,6 +145,20 @@ describe('ProviderRuntime sandbox', () => {
     expect(baseCalls).toBe(0);
   });
 
+  it('exposes the host TMDB key as globalThis.TMDB_API_KEY', async () => {
+    const runtime = new ProviderRuntime({ guardedFetch: async () => jsonResponse({}), timeoutMs: 1000, tmdbApiKey: 'test-key' });
+    const source = `
+      module.exports = {
+        getStreams() {
+          return [{ name: 'k', url: 'https://cdn.test/k.m3u8', globalKey: globalThis.TMDB_API_KEY, bareKey: TMDB_API_KEY }];
+        }
+      };
+    `;
+    const result = await runtime.getStreams(source, 'tmdb.js', { id: '1', type: 'movie' });
+    expect(result.error).toBeUndefined();
+    expect(result.rows[0]).toMatchObject({ globalKey: 'test-key', bareKey: 'test-key' });
+  });
+
   it('captures console output and keeps sandbox isolated from process', async () => {
     const runtime = new ProviderRuntime({ guardedFetch: async () => jsonResponse({}), timeoutMs: 1000 });
     const source = `
