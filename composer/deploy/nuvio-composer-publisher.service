@@ -8,7 +8,7 @@ Type=simple
 WorkingDirectory=%h/nuvio-tr-mega/composer
 Environment=NODE_ENV=production
 Environment=PORT=8787
-Environment=HOST=127.0.0.1
+Environment=HOST=0.0.0.0
 Environment=REPO_OWNER=k5rs4n
 Environment=REPO=nuvio-tr-mega
 Environment=BRANCH=custom
