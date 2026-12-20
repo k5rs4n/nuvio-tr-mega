@@ -9,6 +9,7 @@ import SourcesTab from './tabs/SourcesTab';
 import QualityTab from './tabs/QualityTab';
 import CatalogsTab from './tabs/CatalogsTab';
 import ImportTab from './tabs/ImportTab';
+import SmartImportTab from './tabs/SmartImportTab';
 import CloudStreamTab from './tabs/CloudStreamTab';
 import StremioTab from './tabs/StremioTab';
 import PublisherTab from './tabs/PublisherTab';
@@ -50,9 +51,10 @@ function loadInitialPat(): string {
   }
 }
 
-type TabId = 'sources' | 'quality' | 'catalogs' | 'import' | 'cloudstream' | 'stremio' | 'publisher' | 'publish';
+type TabId = 'smart' | 'sources' | 'quality' | 'catalogs' | 'import' | 'cloudstream' | 'stremio' | 'publisher' | 'publish';
 
 const TAB_LIST: { id: TabId; label: string }[] = [
+  { id: 'smart', label: 'Akıllı İçe Aktar' },
   { id: 'sources', label: 'Kaynaklar' },
   { id: 'quality', label: 'Kalite' },
   { id: 'catalogs', label: 'Kataloglar' },
@@ -67,7 +69,7 @@ export default function App() {
   const [config, setConfig] = useState<ComposerConfig>(loadInitialConfig);
   const [payloads, setPayloadsState] = useState<Record<string, string>>(loadInitialPayloads);
   const [pat, setPat] = useState<string>(loadInitialPat);
-  const [active, setActive] = useState<TabId>('sources');
+  const [active, setActive] = useState<TabId>('smart');
   const [epoch, setEpoch] = useState(0);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -152,6 +154,7 @@ export default function App() {
   );
 
   const panels: { id: TabId; node: JSX.Element }[] = [
+    { id: 'smart', node: <SmartImportTab {...tabProps} onApplied={(t) => setActive(t as TabId)} /> },
     { id: 'sources', node: <SourcesTab {...tabProps} /> },
     { id: 'quality', node: <QualityTab {...tabProps} /> },
     { id: 'catalogs', node: <CatalogsTab {...tabProps} /> },
