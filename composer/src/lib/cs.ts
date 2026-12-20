@@ -96,12 +96,38 @@ export function parseNuvioTrRepoList(input: unknown): NuvioTrCsSource[] {
     }));
 }
 
+/**
+ * Rewrites github.com page URLs to their raw.githubusercontent.com equivalent.
+ * github.com answers with no CORS headers (and a 301 for renamed repos), so a
+ * browser fetch of `github.com/<o>/<r>/raw/<ref>/<path>` fails with "Failed to fetch".
+ */
+export function toCorsFriendlyUrl(url: string): string {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return url;
+  }
+  if (u.hostname !== 'github.com' && u.hostname !== 'www.github.com') return url;
+  const parts = u.pathname.split('/').filter(Boolean);
+  // <owner>/<repo>/(raw|blob)/...
+  if (parts.length < 4) return url;
+  const kind = parts[2];
+  if (kind !== 'raw' && kind !== 'blob') return url;
+  let rest = parts.slice(3);
+  // Accept the "refs/heads/<branch>" form that GitHub's UI produces.
+  if (rest[0] === 'refs' && rest[1] === 'heads') rest = rest.slice(2);
+  if (rest.length < 2) return url;
+  const [branch, ...path] = rest;
+  return `https://raw.githubusercontent.com/${parts[0]}/${parts[1]}/${branch}/${path.join('/')}`;
+}
+
 /** Resolves a relative plugin list URL against the repo URL. */
 export function resolveRelative(baseUrl: string, ref: string): string {
   try {
-    return new URL(ref, baseUrl).toString();
+    return toCorsFriendlyUrl(new URL(ref, baseUrl).toString());
   } catch {
-    return ref;
+    return toCorsFriendlyUrl(ref);
   }
 }
 
@@ -120,7 +146,8 @@ export async function loadCsPluginsFromRepoLike(
   fetchImpl: FetchLike = (u, init) => fetch(u, init)
 ): Promise<CsRepoImportResult> {
   const errors: string[] = [];
-  const res = await fetchImpl(manifestUrl, { headers: { Accept: 'application/json' } });
+  const sourceUrl = toCorsFriendlyUrl(manifestUrl);
+  const res = await fetchImpl(sourceUrl, { headers: { Accept: 'application/json' } });
   const data = await readJsonResponse(res, 'CloudStream deposu');
 
   // Case 1: NuvioTR repos.json (has plugins[] with origin Cloudstream)

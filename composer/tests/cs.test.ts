@@ -5,6 +5,7 @@ import {
   loadCsPluginsFromRepoLike,
   parseCsRepoJson,
   parseNuvioTrRepoList,
+  toCorsFriendlyUrl,
 } from '../src/lib/cs';
 import { defaultConfig } from '../src/lib/config';
 
@@ -66,6 +67,69 @@ describe('CloudStream imports', () => {
     });
     expect(result.plugins).toEqual([]);
     expect(result.errors[0]).toContain('500');
+  });
+});
+
+describe('github.com -> raw.githubusercontent.com rewriting', () => {
+  it('rewrites the refs/heads form that GitHub UI produces', () => {
+    expect(
+      toCorsFriendlyUrl('https://github.com/dr-octagon/Cloudstream-BronzeCloud/raw/refs/heads/builds/plugins_stable.json')
+    ).toBe('https://raw.githubusercontent.com/dr-octagon/Cloudstream-BronzeCloud/builds/plugins_stable.json');
+  });
+
+  it('rewrites the plain raw and blob forms', () => {
+    expect(toCorsFriendlyUrl('https://github.com/o/r/raw/master/repo.json')).toBe(
+      'https://raw.githubusercontent.com/o/r/master/repo.json'
+    );
+    expect(toCorsFriendlyUrl('https://github.com/o/r/blob/main/a/b.json')).toBe(
+      'https://raw.githubusercontent.com/o/r/main/a/b.json'
+    );
+  });
+
+  it('leaves non-github and non-file URLs untouched', () => {
+    for (const url of [
+      'https://raw.githubusercontent.com/o/r/main/x.json',
+      'https://cdn.test/plugins.json',
+      'https://github.com/o/r',
+      'https://github.com/o/r/tree/main/src',
+      'not a url',
+    ]) {
+      expect(toCorsFriendlyUrl(url)).toBe(url);
+    }
+  });
+
+  it('loads a repo.json whose pluginList points at github.com', async () => {
+    const bronze = {
+      name: 'BronzeCloud',
+      description: 'desc',
+      manifestVersion: 1,
+      pluginLists: ['https://github.com/dr-octagon/Cloudstream-BronzeCloud/raw/refs/heads/builds/plugins_stable.json'],
+    };
+    const urls: string[] = [];
+    const result = await loadCsPluginsFromRepoLike('https://raw.test/repo.json', async (url: any) => {
+      const u = String(url);
+      urls.push(u);
+      if (u.includes('github.com') && !u.includes('raw.githubusercontent.com')) {
+        throw new Error('Failed to fetch');
+      }
+      return jsonResponse(u.endsWith('repo.json') ? bronze : pluginList);
+    });
+    expect(urls).toEqual([
+      'https://raw.test/repo.json',
+      'https://raw.githubusercontent.com/dr-octagon/Cloudstream-BronzeCloud/builds/plugins_stable.json',
+    ]);
+    expect(result.repoName).toBe('BronzeCloud');
+    expect(result.plugins.map((p) => p.internalName)).toEqual(['DiziYou', 'FilmMakinesi']);
+    expect(result.errors).toEqual([]);
+  });
+
+  it('normalizes a github.com repo URL given as the scan target', async () => {
+    const urls: string[] = [];
+    await loadCsPluginsFromRepoLike('https://github.com/o/r/raw/refs/heads/master/repo.json', async (url: any) => {
+      urls.push(String(url));
+      return jsonResponse(String(url).endsWith('repo.json') ? repoJson : pluginList);
+    });
+    expect(urls).toEqual(['https://raw.githubusercontent.com/o/r/master/repo.json', 'https://cdn.test/plugins.json']);
   });
 });
 
