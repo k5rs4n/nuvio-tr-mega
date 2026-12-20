@@ -208,6 +208,18 @@ describe('publisher server HTTP app', () => {
     expect(fx.logs.some((l) => l.includes('ptok') || l.includes('atok'))).toBe(false);
   });
 
+  it('serves a friendly HTML landing page at / and rejects other methods there', async () => {
+    const { base } = await startApp();
+    const res = await fetch(`${base}/`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('text/html');
+    const html = await res.text();
+    expect(html).toContain('Nuvio Plugin Composer');
+    expect(html).toContain('https://k5rs4n.github.io/nuvio-tr-mega/');
+    expect(html).not.toContain('ptok');
+    expect((await fetch(`${base}/`, { method: 'POST' })).status).toBe(405);
+  });
+
   it('enforces per-IP rate limits with 429 and Retry-After', async () => {
     const { base } = await startApp({ rateLimit: { limit: 3, windowMs: 60_000, profileCost: 2, streamCost: 1 } });
     const first = await fetch(`${base}/api/p/4k/streams?id=1&type=movie&token=ptok`);

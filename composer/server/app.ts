@@ -69,6 +69,41 @@ function isCorsRoute(segments: string[]): boolean {
   return segments[0] === 'api' || segments[0] === 'addons' || segments[0] === 'health';
 }
 
+const COMPOSER_UI_URL = 'https://k5rs4n.github.io/nuvio-tr-mega/';
+
+function landingPage(profileCount: number, addonCount: number): string {
+  return `<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nuvio Plugin Composer - Yayinci Sunucusu</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f1216; color: #e6e9ef; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  p { color: #a9b1bd; line-height: 1.5; }
+  a.btn { display: inline-block; margin-top: 20px; padding: 12px 18px; border-radius: 8px; background: #3b82f6; color: #fff; text-decoration: none; font-weight: 600; }
+  code { background: #1b2028; padding: 2px 6px; border-radius: 4px; }
+  ul { color: #a9b1bd; line-height: 1.7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nuvio Plugin Composer &mdash; Yay&#305;nc&#305; Sunucusu</h1>
+  <p>Sunucu &#231;al&#305;&#351;&#305;yor. Bu adres Nuvio eklentileri i&#231;in bir API sunucusudur; aray&#252;z ayr&#305; adreste a&#231;&#305;l&#305;r.</p>
+  <p>Aktif yay&#305;n i&#231;eri&#287;i: <strong>${profileCount}</strong> profil, <strong>${addonCount}</strong> &#246;zel Stremio eklentisi.</p>
+  <a class="btn" href="${COMPOSER_UI_URL}">Nuvio Plugin Composer aray&#252;z&#252;n&#252; a&#231;</a>
+  <ul>
+    <li>Durum kontrol&#252;: <code>/health</code></li>
+    <li>Profil ak&#305;&#351;lar&#305;: <code>/api/p/&lt;slug&gt;/streams?id=&amp;type=&amp;token=</code></li>
+    <li>Stremio eklentisi: <code>/addons/&lt;slug&gt;/&lt;token&gt;/manifest.json</code></li>
+  </ul>
+</main>
+</body>
+</html>`;
+}
+
 /**
  * Creates the Node HTTP request handler for the publisher server.
  * Routes:
@@ -275,6 +310,24 @@ export function createHandler(options: AppOptions): (req: IncomingMessage, res: 
         label = 'preflight';
         res.writeHead(204, { ...CORS_HEADERS, 'X-Content-Type-Options': 'nosniff' });
         res.end();
+        return;
+      }
+
+      if (segments.length === 0) {
+        label = 'root';
+        if (method !== 'GET' && method !== 'HEAD') {
+          return sendJson(res, 405, { error: 'method_not_allowed' }, false, { Allow: 'GET, HEAD' });
+        }
+        const snapshot = await safeSnapshot();
+        const profiles = (snapshot?.config.publisher.profiles || []).filter((p) => p.enabled).length;
+        const addons = (snapshot?.config.publisher.addons || []).filter((a) => a.enabled).length;
+        res.writeHead(200, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Content-Type-Options': 'nosniff',
+          'Referrer-Policy': 'no-referrer',
+          'Cache-Control': 'no-store',
+        });
+        res.end(landingPage(profiles, addons));
         return;
       }
 
