@@ -84,8 +84,8 @@ function landingPage(profileCount: number, addonCount: number): string {
   h1 { font-size: 1.5rem; margin: 0 0 8px; }
   p { color: #a9b1bd; line-height: 1.5; }
   a.btn { display: inline-block; margin-top: 20px; padding: 12px 18px; border-radius: 8px; background: #3b82f6; color: #fff; text-decoration: none; font-weight: 600; }
-  code { background: #1b2028; padding: 2px 6px; border-radius: 4px; }
-  ul { color: #a9b1bd; line-height: 1.7; }
+  code { background: #1b2028; padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+  ul { color: #a9b1bd; line-height: 1.7; padding-left: 20px; }
 </style>
 </head>
 <body>
