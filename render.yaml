@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: nuvio-composer-publisher
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: composer
+    buildCommand: npm ci --include=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.20.0"
+      - key: HOST
+        value: 0.0.0.0
+      - key: BRANCH
+        value: custom
+      - key: CONFIG_TTL_SEC
+        value: "60"
+      - key: PROVIDER_TTL_SEC
+        value: "300"
+      - key: PROVIDER_TIMEOUT_MS
+        value: "12000"
+      - key: RATE_LIMIT
+        value: "180"
+      - key: RATE_WINDOW_SEC
+        value: "60"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DEBUG_LOGS
+        value: "0"
+      # Secret: set in the Render dashboard, never committed.
+      - key: TMDB_API_KEY
+        sync: false
