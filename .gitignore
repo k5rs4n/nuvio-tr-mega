@@ -1,2 +1,5 @@
 # Plugin işlevi için gerekmeyen büyük medya dosyaları (yerelde vendor'lanır, repoya girmez)
 *.mp4
+
+# Local tooling binaries (cloudflared, etc.)
+.bin/
