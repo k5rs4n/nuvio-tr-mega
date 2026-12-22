@@ -16,11 +16,11 @@ services:
       - key: BRANCH
         value: custom
       - key: CONFIG_TTL_SEC
-        value: "60"
-      - key: PROVIDER_TTL_SEC
         value: "300"
+      - key: PROVIDER_TTL_SEC
+        value: "3600"
       - key: PROVIDER_TIMEOUT_MS
-        value: "12000"
+        value: "30000"
       - key: RATE_LIMIT
         value: "180"
       - key: RATE_WINDOW_SEC
