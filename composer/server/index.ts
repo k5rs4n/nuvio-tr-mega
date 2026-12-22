@@ -29,6 +29,7 @@ const loader = new ConfigLoader({
   branch,
   refreshTtlSec: Number(env.CONFIG_TTL_SEC || 60),
   providerTtlSec: Number(env.PROVIDER_TTL_SEC || 300),
+  providerDir: env.PROVIDER_DIR || undefined,
   log,
 });
 

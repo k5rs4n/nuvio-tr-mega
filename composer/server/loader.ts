@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { mergeConfig } from '../src/lib/config';
 import type { ComposerConfig, PluginManifest } from '../src/lib/types';
 import type { FetchLike } from './security';
@@ -19,6 +21,7 @@ export interface ConfigLoaderOptions {
   now?: () => number;
   timeoutMs?: number;
   rawBase?: string;
+  providerDir?: string;
   log?: (line: string) => void;
 }
 
@@ -54,6 +57,7 @@ export class ConfigLoader implements PublisherLoader {
   private now: () => number;
   private timeoutMs: number;
   private rawBase: string;
+  private providerDir?: string;
   private log: (line: string) => void;
 
   private snapshot: PublisherSnapshot | null = null;
@@ -68,7 +72,23 @@ export class ConfigLoader implements PublisherLoader {
     this.now = opts.now || Date.now;
     this.timeoutMs = opts.timeoutMs ?? 10000;
     this.rawBase = (opts.rawBase || 'https://raw.githubusercontent.com').replace(/\/+$/, '');
+    this.providerDir = opts.providerDir || undefined;
     this.log = opts.log || (() => {});
+  }
+
+  private async readConfigAndManifest(): Promise<[string, string]> {
+    if (this.providerDir) {
+      try {
+        const [configText, manifestText] = await Promise.all([
+          readFile(join(this.providerDir, '_custom/config.json'), 'utf8'),
+          readFile(join(this.providerDir, 'manifest.json'), 'utf8'),
+        ]);
+        if (configText && manifestText) return [configText, manifestText];
+      } catch {
+        // bundle missing: fall through to the published branch
+      }
+    }
+    return Promise.all([this.fetchText('_custom/config.json'), this.fetchText('manifest.json')]);
   }
 
   private rawUrl(path: string): string {
@@ -120,10 +140,7 @@ export class ConfigLoader implements PublisherLoader {
     if (this.inflight) return this.inflight;
     this.inflight = (async () => {
       try {
-        const [configText, manifestText] = await Promise.all([
-          this.fetchText('_custom/config.json'),
-          this.fetchText('manifest.json'),
-        ]);
+        const [configText, manifestText] = await this.readConfigAndManifest();
         const snap: PublisherSnapshot = {
           config: this.parseConfig(configText),
           manifest: this.parseManifest(manifestText),
@@ -147,6 +164,19 @@ export class ConfigLoader implements PublisherLoader {
     const cached = this.providerCache.get(path);
     const t = this.now();
     if (cached && t - cached.fetchedAt < this.providerTtlMs) return cached.text;
+    // Prefetched provider bundle (see scripts/fetch-providers.mjs): read from disk
+    // instead of downloading each provider from raw.githubusercontent.com at scan time.
+    if (this.providerDir) {
+      try {
+        const local = await readFile(join(this.providerDir, path), 'utf8');
+        if (local) {
+          this.providerCache.set(path, { text: local, fetchedAt: this.now() });
+          return local;
+        }
+      } catch {
+        // not bundled: fall back to the published branch
+      }
+    }
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), this.timeoutMs * 2);

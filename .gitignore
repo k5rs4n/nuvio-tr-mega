@@ -3,3 +3,6 @@
 
 # Local tooling binaries (cloudflared, etc.)
 .bin/
+
+# Prefetched provider bundle (built by composer/scripts/fetch-providers.mjs)
+composer/.providers-cache/

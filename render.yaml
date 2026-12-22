@@ -5,7 +5,7 @@ services:
     plan: free
     region: frankfurt
     rootDir: composer
-    buildCommand: npm ci --include=dev
+    buildCommand: npm ci --include=dev && node scripts/fetch-providers.mjs
     startCommand: npm start
     healthCheckPath: /health
     envVars:
@@ -21,6 +21,8 @@ services:
         value: "3600"
       - key: PROVIDER_TIMEOUT_MS
         value: "30000"
+      - key: PROVIDER_DIR
+        value: .providers-cache
       - key: RATE_LIMIT
         value: "180"
       - key: RATE_WINDOW_SEC
