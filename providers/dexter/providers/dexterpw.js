@@ -36,6 +36,7 @@
   "use strict";
 
   var BASE_URL = "https://dexter.pw";
+  var TMDB_KEY = "439c478a771f35c05022f9feabcca01c";
   var REQUEST_TIMEOUT = 12000;
   var M3U8_TIMEOUT = 8000;
   var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.7977.167 Safari/537.36";
@@ -78,10 +79,29 @@
     return out.join(" | ");
   }
 
+  function isSeries(mediaType) {
+    return mediaType === "tv" || mediaType === "series";
+  }
+
+  function resolveTmdbId(tmdbId, mediaType) {
+    var clean = String(tmdbId == null ? "" : tmdbId).replace(/^tmdb:/i, "").trim();
+    if (!/^tt\d+$/i.test(clean)) return Promise.resolve(clean);
+    var kind = isSeries(mediaType) ? "tv" : "movie";
+    var url = "https://api.themoviedb.org/3/find/" + encodeURIComponent(clean) + "?api_key=" + TMDB_KEY + "&external_source=imdb_id";
+    return fetchWithTimeout(url, { headers: { "Accept": "application/json", "User-Agent": UA } }, 8000).then(function (res) {
+      if (!res || !res.ok) return clean;
+      return res.json().then(function (data) {
+        var list = kind === "tv" ? ((data && data.tv_results) || []) : ((data && data.movie_results) || []);
+        if (!list.length) list = ((data && data.tv_results) || []).concat((data && data.movie_results) || []);
+        return list[0] && list[0].id ? String(list[0].id) : clean;
+      });
+    }).catch(function () { return clean; });
+  }
+
   function fetchDetails(tmdbId, mediaType, season, episode, retry) {
     retry = retry || 0;
     var url;
-    if (mediaType === "tv") {
+    if (isSeries(mediaType)) {
       if (season && episode) {
         url = BASE_URL + "/api/tv/" + encodeURIComponent(tmdbId) + "/episode/" + encodeURIComponent(season) + "/" + encodeURIComponent(episode) + "?site=dexter";
       } else if (season) {
@@ -370,8 +390,10 @@
   }
 
   function getStreams(tmdbId, mediaType, season, episode) {
+    var kind = isSeries(mediaType) ? "tv" : "movie";
     console.log("[Dexter] Fetching " + mediaType + " " + tmdbId + (season ? " S" + season + (episode ? "E" + episode : "") : ""));
-    return fetchDetails(tmdbId, mediaType, season, episode).then(function (details) {
+    return resolveTmdbId(tmdbId, kind).then(function (id) {
+    return fetchDetails(id, kind, season, episode).then(function (details) {
       if (!details || details.playable === false || !Array.isArray(details.sources) || details.sources.length === 0) {
         console.log("[Dexter] No sources available");
         return [];
@@ -380,6 +402,7 @@
     }).catch(function (err) {
       console.log("[Dexter] getStreams error: " + err.message);
       return [];
+    });
     });
   }
 
