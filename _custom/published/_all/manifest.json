@@ -1,0 +1,28 @@
+{
+  "name": "NuvioTR Mega Plugin - Yayıncı Paketi",
+  "version": "1.0.0-custom.27",
+  "description": "Yayıncı modu profillerini tek manifestte toplayan paket.",
+  "author": "Nuvio Plugin Composer",
+  "scrapers": [
+    {
+      "id": "pub-4keklentisi",
+      "name": "4K Eklentisi",
+      "version": "1.0.0",
+      "filename": "providers/4keklentisi.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "contentLanguage": [
+        "tr"
+      ],
+      "supportsStreams": true,
+      "supportsSearch": false,
+      "supportsComments": false,
+      "catalogs": [],
+      "author": "Nuvio Plugin Composer",
+      "description": "Yayıncı modu profili: tüm tarama sunucuda yapılır.",
+      "enabled": true
+    }
+  ]
+}
